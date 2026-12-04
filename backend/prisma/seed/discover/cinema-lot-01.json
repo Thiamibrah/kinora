@@ -1,0 +1,196 @@
+{
+  "lot": "cinema-01",
+  "redige": "2026-12-02, rédigé par Claude",
+  "regle": "Films et documentaires en lien avec la musique et les thèmes du lot musique 01, plus quelques classiques africains et d'animation.",
+  "verification": "Réalisateurs, années et récompenses vérifiés de mémoire (œuvres très documentées).",
+  "fiches": [
+    {
+      "id": "cin-001",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Timbuktu",
+      "creator": "Abderrahmane Sissako",
+      "year": 2014,
+      "genres": [
+        "drame",
+        "cinéma africain"
+      ],
+      "description": "Près de Tombouctou, la vie d'une famille d'éleveurs bascule sous l'occupation de jihadistes qui interdisent la musique et le football.",
+      "context": "Sept César en 2015, dont celui du meilleur film ; réalisé par un cinéaste mauritanien.",
+      "wiki": "fr|Timbuktu (film)",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/From_the_trailer_of_the_film_%22Timbuktu%22_%282014%29.jpg/640px-From_the_trailer_of_the_film_%22Timbuktu%22_%282014%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Timbuktu (film) »"
+      }
+    },
+    {
+      "id": "cin-002",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Moonlight",
+      "creator": "Barry Jenkins",
+      "year": 2016,
+      "genres": [
+        "drame",
+        "cinéma américain"
+      ],
+      "description": "Trois moments de la vie de Chiron, à Miami : enfance, adolescence et âge adulte.",
+      "context": "Oscar du meilleur film 2017.",
+      "wiki": "en|Moonlight (2016 film)",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/84/Moonlight_%282016_film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Moonlight (2016 film) »"
+      }
+    },
+    {
+      "id": "cin-003",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Boyz n the Hood",
+      "creator": "John Singleton",
+      "year": 1991,
+      "genres": [
+        "drame",
+        "cinéma américain"
+      ],
+      "description": "Trois amis grandissent à South Central Los Angeles, entre amitié, violence et choix de vie.",
+      "context": "John Singleton, 24 ans, devient le premier réalisateur afro-américain nommé à l'Oscar de la réalisation. Ice Cube y joue.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/fr/thumb/7/72/Boyz_n_the_Hood.png/640px-Boyz_n_the_Hood.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Boyz n the Hood »"
+      }
+    },
+    {
+      "id": "cin-004",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Do the Right Thing",
+      "creator": "Spike Lee",
+      "year": 1989,
+      "genres": [
+        "drame",
+        "cinéma américain"
+      ],
+      "description": "La journée la plus chaude de l'été à Brooklyn, où les tensions d'un quartier montent jusqu'à l'explosion.",
+      "context": "Sa chanson « Fight the Power » de Public Enemy est devenue un hymne.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/0/03/Do_the_Right_Thing_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Do the Right Thing »"
+      }
+    },
+    {
+      "id": "cin-005",
+      "category": "cinema",
+      "kind": "film",
+      "title": "À la recherche du bonheur",
+      "creator": "Gabriele Muccino",
+      "year": 2006,
+      "genres": [
+        "drame",
+        "biographie"
+      ],
+      "description": "Will Smith incarne Chris Gardner, père sans abri qui se bat pour un stage dans une société de courtage.",
+      "context": "Tiré d'une histoire vraie ; titre original : The Pursuit of Happyness.",
+      "wiki": "en|The Pursuit of Happyness",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/81/Poster-pursuithappyness.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « The Pursuit of Happyness »"
+      }
+    },
+    {
+      "id": "cin-006",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Les Figures de l'ombre",
+      "creator": "Theodore Melfi",
+      "year": 2016,
+      "genres": [
+        "drame",
+        "biographie",
+        "science"
+      ],
+      "description": "Trois mathématiciennes afro-américaines de la NASA, dont Katherine Johnson, rendent possibles les premiers vols spatiaux américains.",
+      "context": "Une histoire vraie longtemps oubliée ; titre original : Hidden Figures.",
+      "wiki": "en|Hidden Figures",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/4/4f/The_official_poster_for_the_film_Hidden_Figures%2C_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Hidden Figures »"
+      }
+    },
+    {
+      "id": "cin-007",
+      "category": "cinema",
+      "kind": "documentaire",
+      "title": "13th",
+      "creator": "Ava DuVernay",
+      "year": 2016,
+      "genres": [
+        "documentaire",
+        "histoire",
+        "société"
+      ],
+      "description": "Du 13e amendement américain à l'incarcération de masse : comment l'histoire pèse encore sur le présent.",
+      "context": "Disponible sur Netflix ; nommé à l'Oscar du meilleur documentaire.",
+      "wiki": "en|13th (film)",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/6/6b/13th_%28film%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « 13th (film) »"
+      }
+    },
+    {
+      "id": "cin-008",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Get Out",
+      "creator": "Jordan Peele",
+      "year": 2017,
+      "genres": [
+        "thriller",
+        "horreur",
+        "satire"
+      ],
+      "description": "Un jeune homme rend visite à la famille de sa compagne ; l'accueil chaleureux cache quelque chose d'inquiétant.",
+      "context": "Oscar du meilleur scénario original 2018.",
+      "wiki": "en|Get Out",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/a/a3/Get_Out_poster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Get Out »"
+      }
+    },
+    {
+      "id": "cin-009",
+      "category": "cinema",
+      "kind": "film d'animation",
+      "title": "Le Voyage de Chihiro",
+      "creator": "Hayao Miyazaki",
+      "year": 2001,
+      "genres": [
+        "animation",
+        "fantastique",
+        "cinéma japonais"
+      ],
+      "description": "Une fillette se retrouve dans un monde d'esprits et doit travailler dans des bains publics pour sauver ses parents.",
+      "context": "Ours d'or à Berlin et Oscar du meilleur film d'animation.",
+      "wiki": "fr|Le Voyage de Chihiro"
+    },
+    {
+      "id": "cin-010",
+      "category": "cinema",
+      "kind": "film",
+      "title": "Black Panther",
+      "creator": "Ryan Coogler",
+      "year": 2018,
+      "genres": [
+        "action",
+        "science-fiction"
+      ],
+      "description": "T'Challa devient roi du Wakanda, nation africaine secrète et très avancée, et doit défendre son trône.",
+      "context": "L'album de chansons inspirées du film, Black Panther: The Album, a été produit sous la direction de Kendrick Lamar, présent dans le lot musique 01.",
+      "wiki": "en|Black Panther (film)",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/d/d6/Black_Panther_%28film%29_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Black Panther (film) »"
+      }
+    }
+  ]
+}

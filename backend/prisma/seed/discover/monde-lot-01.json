@@ -1,0 +1,204 @@
+{
+  "lot": "monde-01",
+  "redige": "2026-12-02, rédigé par Claude",
+  "regle": "Lieux, personnalités et cultures, de la Guinée au reste du monde.",
+  "verification": "Faits vérifiés de mémoire (sujets très documentés).",
+  "fiches": [
+    {
+      "id": "mon-001",
+      "category": "world",
+      "kind": "personnalité",
+      "title": "Ibn Battuta",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "voyage",
+        "histoire",
+        "monde musulman"
+      ],
+      "description": "Parti de Tanger en 1325, il voyage pendant près de trente ans, de l'Afrique de l'Ouest à la Chine.",
+      "context": "Son récit, la Rihla, décrit aussi l'empire du Mali, qu'il visite au XIVe siècle.",
+      "wiki": "fr|Ibn Battuta",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg/640px-Bust_of_Ibn_Battuta_at_Ibn_Battuta_museum.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Ibn Battûta »"
+      }
+    },
+    {
+      "id": "mon-002",
+      "category": "world",
+      "kind": "personnalité",
+      "title": "Wangari Maathai",
+      "creator": null,
+      "year": 2004,
+      "genres": [
+        "écologie",
+        "Afrique de l'Est",
+        "Kenya"
+      ],
+      "description": "Biologiste kényane, elle fonde le Green Belt Movement, qui fait planter des millions d'arbres par des femmes.",
+      "context": "Première femme africaine prix Nobel de la paix, en 2004.",
+      "wiki": "fr|Wangari Maathai",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Wangari_Matthai_2001_%28cropped%29.jpg/640px-Wangari_Matthai_2001_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Wangari Muta Maathai »"
+      }
+    },
+    {
+      "id": "mon-003",
+      "category": "world",
+      "kind": "lieu",
+      "title": "Kyoto",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Japon",
+        "patrimoine"
+      ],
+      "description": "Temples, jardins zen et maisons de bois : l'ancienne capitale impériale du Japon.",
+      "context": "Capitale pendant plus de mille ans, de 794 à 1868.",
+      "wiki": "fr|Kyoto",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Kyoto_montage.jpg/640px-Kyoto_montage.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Kyoto »"
+      }
+    },
+    {
+      "id": "mon-004",
+      "category": "world",
+      "kind": "lieu",
+      "title": "Stone Town, Zanzibar",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Afrique de l'Est",
+        "Tanzanie",
+        "patrimoine"
+      ],
+      "description": "Une vieille ville de ruelles et de portes sculptées, au carrefour des cultures swahilie, arabe, indienne et européenne.",
+      "context": "Inscrite au patrimoine mondial de l'UNESCO en 2000.",
+      "wiki": "fr|Stone Town",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Fort_Stone_Town.jpg/640px-Fort_Stone_Town.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Stone Town »"
+      }
+    },
+    {
+      "id": "mon-005",
+      "category": "world",
+      "kind": "lieu",
+      "title": "Pétra",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Jordanie",
+        "patrimoine",
+        "archéologie"
+      ],
+      "description": "Une cité taillée dans la roche rose par les Nabatéens, peuple de marchands caravaniers.",
+      "context": "Inscrite au patrimoine mondial de l'UNESCO en 1985.",
+      "wiki": "fr|Pétra",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/View_of_Petra.jpg/640px-View_of_Petra.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Pétra »"
+      }
+    },
+    {
+      "id": "mon-006",
+      "category": "world",
+      "kind": "pays",
+      "title": "Le Bhoutan et le « bonheur national brut »",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Asie",
+        "société"
+      ],
+      "description": "Ce petit royaume de l'Himalaya mesure son progrès par le bien-être de sa population, pas seulement par la richesse produite.",
+      "context": "Une idée proche de KINORA : mesurer ce qui compte vraiment, pas seulement ce qui se compte.",
+      "wiki": "fr|Bonheur national brut",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/What_is_Gross_National_Happiness.ogv/640px-What_is_Gross_National_Happiness.ogv.jpg",
+        "credit": "Image : Wikipédia (fr) — « Bonheur national brut »"
+      }
+    },
+    {
+      "id": "mon-007",
+      "category": "world",
+      "kind": "pays",
+      "title": "L'Islande et la géothermie",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Europe",
+        "énergie"
+      ],
+      "description": "Une île volcanique qui chauffe ses maisons avec la chaleur de la Terre et produit son électricité presque entièrement à partir d'énergies renouvelables.",
+      "context": "Volcans, glaciers et sources chaudes sur un même territoire.",
+      "wiki": "fr|Islande",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Location_Iceland_Europe.png/640px-Location_Iceland_Europe.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Islande »"
+      }
+    },
+    {
+      "id": "mon-008",
+      "category": "world",
+      "kind": "lieu",
+      "title": "Les églises de Lalibela",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Éthiopie",
+        "patrimoine",
+        "architecture"
+      ],
+      "description": "Onze églises taillées d'un seul bloc dans la roche, creusées vers le bas plutôt que construites vers le haut.",
+      "context": "Inscrites au patrimoine mondial de l'UNESCO en 1978.",
+      "wiki": "fr|Églises creusées dans le roc de Lalibela",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg/640px-Lalibela%2C_san_giorgio%2C_esterno_24.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Églises rupestres de Lalibela »"
+      }
+    },
+    {
+      "id": "mon-009",
+      "category": "world",
+      "kind": "lieu",
+      "title": "Les îles de Loos",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "Guinée",
+        "voyage proche"
+      ],
+      "description": "Un petit archipel au large de Conakry : plages, forêt et vie de pêcheurs, à une courte traversée en bateau.",
+      "context": "Une découverte toute proche, pour une journée hors de la ville.",
+      "wiki": "fr|Îles de Loos",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Iles_de_Los_Map.jpg/640px-Iles_de_Los_Map.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Îles de Loos »"
+      }
+    },
+    {
+      "id": "mon-010",
+      "category": "world",
+      "kind": "personnalité",
+      "title": "Nelson Mandela",
+      "creator": null,
+      "year": 1994,
+      "genres": [
+        "Afrique australe",
+        "histoire",
+        "justice"
+      ],
+      "description": "Emprisonné vingt-sept ans pour sa lutte contre l'apartheid, il devient le premier président de l'Afrique du Sud démocratique en 1994.",
+      "context": "Prix Nobel de la paix en 1993, partagé avec Frederik de Klerk.",
+      "wiki": "fr|Nelson Mandela",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/640px-Nelson_Mandela_1994.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Nelson Mandela »"
+      }
+    }
+  ]
+}

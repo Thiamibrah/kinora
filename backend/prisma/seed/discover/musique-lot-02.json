@@ -1,0 +1,197 @@
+{
+  "lot": "musique-02",
+  "redige": "2026-12-02, rédigé par Claude à partir des goûts du lot 01",
+  "regle": "Artistes américains uniquement (même règle que le lot 01). Orientation exploration : jazz, soul, funk, qui ont nourri le hip-hop et le R&B du lot 01.",
+  "verification": "Titres, artistes et années vérifiés de mémoire (œuvres très documentées).",
+  "fiches": [
+    {
+      "id": "mus-016",
+      "category": "music",
+      "kind": "album",
+      "title": "Kind of Blue",
+      "creator": "Miles Davis",
+      "year": 1959,
+      "genres": [
+        "jazz",
+        "jazz modal"
+      ],
+      "description": "Un album calme et lumineux où les musiciens improvisent sur des gammes plutôt que sur des suites d'accords rapides.",
+      "context": "L'un des albums de jazz les plus écoutés de l'histoire ; une bonne porte d'entrée dans le genre.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/8e8a594f-2175-38c7-a871-abb68ec363e7/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-017",
+      "category": "music",
+      "kind": "album",
+      "title": "What's Going On",
+      "creator": "Marvin Gaye",
+      "year": 1971,
+      "genres": [
+        "soul",
+        "R&B"
+      ],
+      "description": "Un album-concept où Marvin Gaye parle de guerre, de pauvreté et d'écologie, sur une soul douce et enveloppante.",
+      "context": "Il a montré qu'un album soul pouvait porter un message social du début à la fin.",
+      "wiki": "en|What's Going On (album)",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/84/MarvinGayeWhat%27sGoingOnalbumcover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « What's Going On (album) »"
+      }
+    },
+    {
+      "id": "mus-018",
+      "category": "music",
+      "kind": "album",
+      "title": "Baduizm",
+      "creator": "Erykah Badu",
+      "year": 1997,
+      "genres": [
+        "neo-soul",
+        "R&B",
+        "jazz"
+      ],
+      "description": "Une voix posée, des rythmes lents et des influences jazz : un album qui prend son temps.",
+      "context": "L'un des disques fondateurs de la neo-soul, cousin direct de Lauryn Hill et de SZA.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/45536412-c62c-34fc-9524-0bac1d2542c1/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-019",
+      "category": "music",
+      "kind": "album",
+      "title": "Voodoo",
+      "creator": "D'Angelo",
+      "year": 2000,
+      "genres": [
+        "neo-soul",
+        "funk",
+        "R&B"
+      ],
+      "description": "Des grooves enregistrés en groupe, volontairement « en retard » sur le temps, qui donnent une sensation organique et chaude.",
+      "context": "Une référence pour de nombreux producteurs de R&B et de hip-hop.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/9605c075-c64c-366b-ad7f-ec98523fc162/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-020",
+      "category": "music",
+      "kind": "album",
+      "title": "Malibu",
+      "creator": "Anderson .Paak",
+      "year": 2016,
+      "genres": [
+        "R&B",
+        "hip-hop",
+        "funk",
+        "soul"
+      ],
+      "description": "Anderson .Paak chante, rappe et joue de la batterie sur un album solaire qui raconte son parcours.",
+      "context": "Un pont naturel entre le hip-hop actuel et la soul des années 1970.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/4be291f2-4faf-4fe5-b60f-4515e08ada99/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-021",
+      "category": "music",
+      "kind": "album",
+      "title": "Head Hunters",
+      "creator": "Herbie Hancock",
+      "year": 1973,
+      "genres": [
+        "jazz-funk",
+        "funk",
+        "jazz"
+      ],
+      "description": "Un pianiste de jazz qui adopte les synthétiseurs et les rythmes funk ; le morceau « Chameleon » ouvre l'album.",
+      "context": "Ses rythmes ont été très échantillonnés par le hip-hop.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/5/54/Herbie-Hancock-Head-Hunters.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Head Hunters »"
+      }
+    },
+    {
+      "id": "mus-022",
+      "category": "music",
+      "kind": "album",
+      "title": "Purple Rain",
+      "creator": "Prince and The Revolution",
+      "year": 1984,
+      "genres": [
+        "pop",
+        "rock",
+        "funk"
+      ],
+      "description": "Guitares, synthétiseurs et ballades : la bande originale du film du même nom.",
+      "context": "Prince écrivait, composait, produisait et jouait de nombreux instruments lui-même.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/d230d994-b6ab-31a0-b3e7-c6ede8307a95/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-023",
+      "category": "music",
+      "kind": "album",
+      "title": "\"Awaken, My Love!\"",
+      "creator": "Childish Gambino",
+      "year": 2016,
+      "genres": [
+        "funk",
+        "soul",
+        "psychédélique"
+      ],
+      "description": "Donald Glover abandonne le rap pour une funk psychédélique inspirée des années 1970 ; on y trouve « Redbone ».",
+      "context": "Un virage surprenant pour un artiste connu d'abord comme rappeur.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/fd817615-3d43-4f07-9509-d0a46b2bc278/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-024",
+      "category": "music",
+      "kind": "album",
+      "title": "Drunk",
+      "creator": "Thundercat",
+      "year": 2017,
+      "genres": [
+        "jazz-funk",
+        "R&B",
+        "soul"
+      ],
+      "description": "Un bassiste virtuose qui mélange jazz, funk et humour dans des morceaux courts et inattendus.",
+      "context": "Thundercat a joué sur des albums de Kendrick Lamar, présent dans le lot 01.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/f0c89a63-6cb0-4b5f-9ced-79396b58a191/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-025",
+      "category": "music",
+      "kind": "album",
+      "title": "Lady Soul",
+      "creator": "Aretha Franklin",
+      "year": 1968,
+      "genres": [
+        "soul",
+        "R&B"
+      ],
+      "description": "La voix d'Aretha Franklin au sommet, avec « Chain of Fools » et « (You Make Me Feel Like) A Natural Woman ».",
+      "context": "Celle qu'on surnomme « la reine de la soul », à la source de beaucoup de chanteuses R&B actuelles.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/05571372-5b11-39b7-89c5-1c02589a27c8/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    }
+  ]
+}

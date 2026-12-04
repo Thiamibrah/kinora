@@ -1,0 +1,194 @@
+{
+  "lot": "inspiration-01",
+  "redige": "2026-12-02, rédigé par Claude",
+  "regle": "Uniquement des citations dont la source est connue (œuvre et passage). Les citations « attribuées » sans source sont exclues, même célèbres.",
+  "verification": "Sources vérifiées de mémoire ; Hampâté Bâ vérifiée en ligne : la formule exacte varie selon les années (1960 à l'UNESCO, puis 1962 et 1966), d'où la mention « selon la formule restée célèbre ».",
+  "fiches": [
+    {
+      "id": "ins-001",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Ce n'est pas parce que les choses sont difficiles que nous n'osons pas, c'est parce que nous n'osons pas qu'elles sont difficiles. »",
+      "creator": "Sénèque",
+      "year": null,
+      "genres": [
+        "stoïcisme",
+        "courage"
+      ],
+      "description": "Lettres à Lucilius, lettre 104. En latin : « Non quia difficilia sunt non audemus, sed quia non audemus difficilia sunt. »",
+      "context": "Sénèque, philosophe stoïcien romain du Ier siècle, écrit ces lettres à un ami à la fin de sa vie.",
+      "wiki": "fr|Sénèque",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg/640px-Duble_herma_of_Socrates_and_Seneca_Antikensammlung_Berlin_07.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Sénèque »"
+      }
+    },
+    {
+      "id": "ins-002",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Ce qui n'est pas utile à l'essaim n'est pas utile non plus à l'abeille. »",
+      "creator": "Marc Aurèle",
+      "year": null,
+      "genres": [
+        "stoïcisme",
+        "communauté"
+      ],
+      "description": "Pensées pour moi-même, livre VI, § 54 (la formulation varie selon les traductions).",
+      "context": "Un empereur romain qui écrivait pour lui-même, sans penser être publié.",
+      "wiki": "fr|Marc Aurèle",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/MSR-ra-61-b-1-DM_%28cropped%29.jpg/640px-MSR-ra-61-b-1-DM_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Marc Aurèle »"
+      }
+    },
+    {
+      "id": "ins-003",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« En Afrique, quand un vieillard meurt, c'est une bibliothèque qui brûle. »",
+      "creator": "Amadou Hampâté Bâ",
+      "year": 1960,
+      "genres": [
+        "sagesse africaine",
+        "transmission"
+      ],
+      "description": "Selon la formule restée célèbre, prononcée à l'UNESCO pour défendre la sauvegarde des traditions orales.",
+      "context": "L'écrivain malien a passé sa vie à recueillir et transcrire la mémoire orale peule et bambara.",
+      "wiki": "fr|Amadou Hampâté Bâ"
+    },
+    {
+      "id": "ins-004",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« On ne voit bien qu'avec le cœur. L'essentiel est invisible pour les yeux. »",
+      "creator": "Antoine de Saint-Exupéry",
+      "year": 1943,
+      "genres": [
+        "littérature",
+        "sagesse"
+      ],
+      "description": "Le Petit Prince, chapitre XXI : le secret que le renard confie au petit prince.",
+      "context": "L'un des livres les plus traduits au monde.",
+      "wiki": "fr|Le Petit Prince",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Livre_petit_prince.jpg/640px-Livre_petit_prince.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Le Petit Prince »"
+      }
+    },
+    {
+      "id": "ins-005",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Parmi les choses, les unes dépendent de nous, les autres n'en dépendent pas. »",
+      "creator": "Épictète",
+      "year": null,
+      "genres": [
+        "stoïcisme",
+        "sérénité"
+      ],
+      "description": "Première phrase du Manuel, recueilli par son élève Arrien.",
+      "context": "Épictète était un ancien esclave devenu philosophe ; tout le stoïcisme part de cette distinction.",
+      "wiki": "fr|Épictète",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Epictetus_from_L._Annaei_Senecae_philosophi_Opera%2C_1605%2C_title_page_detail.png/640px-Epictetus_from_L._Annaei_Senecae_philosophi_Opera%2C_1605%2C_title_page_detail.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Épictète »"
+      }
+    },
+    {
+      "id": "ins-006",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Il faut imaginer Sisyphe heureux. »",
+      "creator": "Albert Camus",
+      "year": 1942,
+      "genres": [
+        "philosophie",
+        "persévérance"
+      ],
+      "description": "Dernière phrase du Mythe de Sisyphe : trouver un sens dans l'effort lui-même, même répété.",
+      "context": "Une idée proche de KINORA : la valeur est dans la pratique régulière, pas seulement dans le résultat.",
+      "wiki": "fr|Le Mythe de Sisyphe",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Le_Mythe_de_Sisyphe.png/640px-Le_Mythe_de_Sisyphe.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Le Mythe de Sisyphe »"
+      }
+    },
+    {
+      "id": "ins-007",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Le cœur a ses raisons que la raison ne connaît point. »",
+      "creator": "Blaise Pascal",
+      "year": null,
+      "genres": [
+        "philosophie",
+        "émotions"
+      ],
+      "description": "Pensées, recueil publié après sa mort (1670).",
+      "context": "Pascal était aussi mathématicien et inventeur d'une des premières machines à calculer.",
+      "wiki": "fr|Blaise Pascal",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Blaise_Pascal_Versailles.JPG/640px-Blaise_Pascal_Versailles.JPG?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Blaise Pascal »"
+      }
+    },
+    {
+      "id": "ins-008",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Un voyage de mille lieues commence par un pas. »",
+      "creator": "Lao-tseu",
+      "year": null,
+      "genres": [
+        "sagesse",
+        "persévérance"
+      ],
+      "description": "Tao Te King, chapitre 64 (la formulation varie selon les traductions).",
+      "context": "Un texte fondateur du taoïsme chinois.",
+      "wiki": "fr|Laozi",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Zhang_Lu-Laozi_Riding_an_Ox_%28cropped%29.jpg/640px-Zhang_Lu-Laozi_Riding_an_Ox_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Lao Tseu »"
+      }
+    },
+    {
+      "id": "ins-009",
+      "category": "inspiration",
+      "kind": "citation",
+      "title": "« Chaque homme porte la forme entière de l'humaine condition. »",
+      "creator": "Michel de Montaigne",
+      "year": null,
+      "genres": [
+        "philosophie",
+        "humanisme"
+      ],
+      "description": "Essais, livre III, chapitre 2 « Du repentir ».",
+      "context": "Montaigne s'étudie lui-même pour comprendre l'être humain en général.",
+      "wiki": "fr|Michel de Montaigne",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Montaigne-Dumonstier.jpg/640px-Montaigne-Dumonstier.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Michel de Montaigne »"
+      }
+    },
+    {
+      "id": "ins-010",
+      "category": "inspiration",
+      "kind": "réflexion",
+      "title": "La règle des deux minutes",
+      "creator": "James Clear",
+      "year": 2018,
+      "genres": [
+        "habitudes",
+        "développement personnel"
+      ],
+      "description": "Pour commencer une habitude, réduis-la à une version de deux minutes : « lire une page » plutôt que « lire un livre ».",
+      "context": "Tirée d'Atomic Habits. Dans KINORA : une séance de 4 pages compte autant qu'une longue séance.",
+      "wiki": "en|Atomic Habits",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/2/28/Atomic_Habits_book_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Atomic Habits »"
+      }
+    }
+  ]
+}

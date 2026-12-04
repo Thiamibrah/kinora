@@ -1,0 +1,186 @@
+{
+  "lot": "lecture-01",
+  "redige": "2026-12-02, rédigé par Claude",
+  "regle": "Littérature d'Afrique de l'Ouest et classiques, plus quelques livres utiles à un développeur.",
+  "verification": "Titres, auteurs, années et prix vérifiés de mémoire (œuvres très documentées).",
+  "fiches": [
+    {
+      "id": "lec-001",
+      "category": "reading",
+      "kind": "roman",
+      "title": "L'Enfant noir",
+      "creator": "Camara Laye",
+      "year": 1953,
+      "genres": [
+        "roman africain",
+        "Guinée",
+        "autobiographie"
+      ],
+      "description": "L'enfance de l'auteur à Kouroussa, en Haute-Guinée : sa famille, son père forgeron, l'école, puis le départ pour Conakry.",
+      "context": "Un classique de la littérature guinéenne, prix Charles-Veillon 1954.",
+      "wiki": "fr|L'Enfant noir"
+    },
+    {
+      "id": "lec-002",
+      "category": "reading",
+      "kind": "roman",
+      "title": "L'Aventure ambiguë",
+      "creator": "Cheikh Hamidou Kane",
+      "year": 1961,
+      "genres": [
+        "roman africain",
+        "Sénégal",
+        "philosophie"
+      ],
+      "description": "Samba Diallo, formé à l'école coranique, part étudier en France et se retrouve partagé entre deux mondes.",
+      "context": "Grand prix littéraire d'Afrique noire 1962.",
+      "wiki": "fr|L'Aventure ambiguë"
+    },
+    {
+      "id": "lec-003",
+      "category": "reading",
+      "kind": "roman",
+      "title": "Une si longue lettre",
+      "creator": "Mariama Bâ",
+      "year": 1979,
+      "genres": [
+        "roman africain",
+        "Sénégal",
+        "roman épistolaire"
+      ],
+      "description": "Une veuve écrit à son amie d'enfance et revient sur son mariage, la polygamie et la place des femmes.",
+      "context": "Prix Noma 1980 ; un texte étudié dans toute l'Afrique francophone.",
+      "wiki": "fr|Une si longue lettre"
+    },
+    {
+      "id": "lec-004",
+      "category": "reading",
+      "kind": "roman",
+      "title": "Le monde s'effondre (Things Fall Apart)",
+      "creator": "Chinua Achebe",
+      "year": 1958,
+      "genres": [
+        "roman africain",
+        "Nigeria",
+        "histoire"
+      ],
+      "description": "Okonkwo, homme respecté d'un village igbo, voit sa société bouleversée par l'arrivée des missionnaires et des colons.",
+      "context": "L'un des romans africains les plus lus et traduits au monde.",
+      "wiki": "en|Things Fall Apart",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/6/65/ThingsFallApart.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Things Fall Apart »"
+      }
+    },
+    {
+      "id": "lec-005",
+      "category": "reading",
+      "kind": "roman",
+      "title": "Le Roi de Kahel",
+      "creator": "Tierno Monénembo",
+      "year": 2008,
+      "genres": [
+        "roman africain",
+        "Guinée",
+        "Fouta-Djalon"
+      ],
+      "description": "Un aventurier français du XIXe siècle rêve de devenir roi au Fouta-Djalon.",
+      "context": "Prix Renaudot 2008, pour un auteur guinéen né à Porédaka.",
+      "wiki": "fr|Tierno Monénembo",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Tierno_Mon%C3%A9nembo_%28cropped%29.jpg/640px-Tierno_Mon%C3%A9nembo_%28cropped%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Tierno Monénembo »"
+      }
+    },
+    {
+      "id": "lec-006",
+      "category": "reading",
+      "kind": "essai",
+      "title": "Atomic Habits (Un rien peut tout changer)",
+      "creator": "James Clear",
+      "year": 2018,
+      "genres": [
+        "développement personnel",
+        "habitudes"
+      ],
+      "description": "Comment de petites habitudes répétées produisent de grands changements, avec des méthodes concrètes.",
+      "context": "Directement lié à l'esprit de KINORA : avancer à son rythme, sans tout changer d'un coup.",
+      "wiki": "en|Atomic Habits",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/2/28/Atomic_Habits_book_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « Atomic Habits »"
+      }
+    },
+    {
+      "id": "lec-007",
+      "category": "reading",
+      "kind": "essai",
+      "title": "Deep Work",
+      "creator": "Cal Newport",
+      "year": 2016,
+      "genres": [
+        "productivité",
+        "concentration"
+      ],
+      "description": "Pourquoi la concentration sans distraction devient rare et précieuse, et comment la retrouver.",
+      "context": "Écrit par un professeur d'informatique ; très utile pour apprendre à coder.",
+      "wiki": "en|Cal Newport"
+    },
+    {
+      "id": "lec-008",
+      "category": "reading",
+      "kind": "essai",
+      "title": "The Pragmatic Programmer",
+      "creator": "Andrew Hunt et David Thomas",
+      "year": 1999,
+      "genres": [
+        "programmation",
+        "métier de développeur"
+      ],
+      "description": "Des conseils pratiques pour écrire du code durable, apprendre en continu et travailler avec méthode.",
+      "context": "Un livre de référence pour les développeurs, réédité en 2019.",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/8/8f/The_pragmatic_programmer.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « The Pragmatic Programmer »"
+      }
+    },
+    {
+      "id": "lec-009",
+      "category": "reading",
+      "kind": "essai",
+      "title": "Sapiens",
+      "creator": "Yuval Noah Harari",
+      "year": 2011,
+      "genres": [
+        "histoire",
+        "anthropologie"
+      ],
+      "description": "Une histoire de l'humanité, de la préhistoire à aujourd'hui, autour des récits que les humains partagent.",
+      "context": "Paru en hébreu en 2011, devenu un succès mondial après sa traduction anglaise en 2014.",
+      "wiki": "en|Sapiens: A Brief History of Humankind",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Sapiens-_A_Brief_History_of_Humankind.png/640px-Sapiens-_A_Brief_History_of_Humankind.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (en) — « Sapiens: A Brief History of Humankind »"
+      }
+    },
+    {
+      "id": "lec-010",
+      "category": "reading",
+      "kind": "roman",
+      "title": "L'Étranger",
+      "creator": "Albert Camus",
+      "year": 1942,
+      "genres": [
+        "roman",
+        "philosophie",
+        "classique"
+      ],
+      "description": "Meursault, un homme indifférent à tout, commet un meurtre à Alger ; son procès juge surtout sa personnalité.",
+      "context": "Un roman court et l'un des plus lus de la littérature française.",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/L%27%C3%89tranger_-_Albert_Camus.jpg/640px-L%27%C3%89tranger_-_Albert_Camus.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « L'Étranger »"
+      }
+    }
+  ]
+}

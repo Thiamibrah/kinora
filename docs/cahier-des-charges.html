@@ -1,0 +1,428 @@
+<title>KINORA cahier des charges</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : document long en colonne de lecture, sommaire collant à gauche sur grand écran ; dark chaud d'après les références de l'utilisateur. */
+:root{
+  --bg:#13110F; --surface:#1D1A17; --surface-2:#282420; --line:#3A342D;
+  --fg:#F1EADF; --muted:#A99F92; --amber:#E39A4C; --amber-soft:#B9824A; --sage:#7FB39A; --rose:#D9705E;
+  --display:"Instrument Serif", Georgia, serif; --body:"Manrope", "Segoe UI", system-ui, sans-serif; --mono:"IBM Plex Mono", Consolas, monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){ :root:not([data-theme="dark"]){ --bg:#F5EFE6; --surface:#FCF8F2; --surface-2:#EDE4D7; --line:#DACFBF; --fg:#1A1714; --muted:#6A6055; --amber:#B4621C; --amber-soft:#8E5A27; --sage:#2F7558; --rose:#A9402F; color-scheme:light } }
+:root[data-theme="light"]{ --bg:#F5EFE6; --surface:#FCF8F2; --surface-2:#EDE4D7; --line:#DACFBF; --fg:#1A1714; --muted:#6A6055; --amber:#B4621C; --amber-soft:#8E5A27; --sage:#2F7558; --rose:#A9402F; color-scheme:light }
+:root[data-theme="dark"]{ --bg:#13110F; --surface:#1D1A17; --surface-2:#282420; --line:#3A342D; --fg:#F1EADF; --muted:#A99F92; --amber:#E39A4C; --amber-soft:#B9824A; --sage:#7FB39A; --rose:#D9705E; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--fg); font-family:var(--body); font-size:15.5px; line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:0 60px}
+a{color:var(--amber)}
+.wrap{max-width:1120px; margin:0 auto; display:grid; grid-template-columns:200px minmax(0,1fr); gap:48px}
+@media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr); gap:0} .side{display:none} }
+.side nav{position:sticky; top:24px; display:flex; flex-direction:column; gap:4px; padding-top:40px}
+.side a{color:var(--muted); text-decoration:none; font-size:13px; padding:3px 0}
+.side a:hover{color:var(--fg)}
+main{min-width:0; max-width:780px}
+header{padding-block:44px 28px; border-bottom:1px solid var(--line)}
+.eyebrow, .mono{font-family:var(--mono); font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--muted)}
+h1{font-family:var(--display); font-weight:400; font-style:italic; font-size:clamp(46px,8vw,78px); line-height:.95; margin:10px 0 12px}
+h1 span{font-style:normal; color:var(--amber)}
+.lead{font-size:17px; color:var(--muted); max-width:60ch; margin:0}
+section{padding-block:40px 8px; border-bottom:1px solid var(--line)}
+h2{font-family:var(--display); font-weight:400; font-style:italic; font-size:38px; line-height:1.05; margin:0 0 14px; text-wrap:balance}
+h3{font-size:16px; margin:26px 0 8px}
+p{margin:8px 0}
+ul, ol{padding-left:20px; margin:8px 0} li{margin:5px 0}
+.muted{color:var(--muted)}
+code{font-family:var(--mono); font-size:13px; background:var(--surface-2); padding:1px 5px; border-radius:5px}
+pre{font-family:var(--mono); font-size:12.5px; line-height:1.55; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; overflow-x:auto; margin:12px 0}
+.tbl{overflow-x:auto; margin:12px 0}
+table{border-collapse:collapse; width:100%; min-width:560px; font-size:14px}
+th, td{text-align:left; vertical-align:top; padding:9px 10px; border-bottom:1px solid var(--line)}
+th{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500}
+td code{white-space:nowrap}
+.note{background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:12px; padding:12px 16px; margin:14px 0}
+.note.warn{border-left-color:var(--rose)}
+.note.ok{border-left-color:var(--sage)}
+.tag{display:inline-block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted)}
+.tag.a{border-color:var(--amber); color:var(--amber)} .tag.s{border-color:var(--sage); color:var(--sage)} .tag.r{border-color:var(--rose); color:var(--rose)}
+.mermaid-box{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px; overflow-x:auto; margin:12px 0}
+
+/* Planche du design system */
+.board{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:14px 0}
+.spec{background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0}
+.spec .mono{margin-bottom:2px}
+.sw{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.sw div{border-radius:10px; height:52px; border:1px solid var(--line); display:flex; align-items:flex-end; padding:5px 7px; font-family:var(--mono); font-size:9.5px}
+.btn{border:0; border-radius:14px; padding:12px 16px; font:inherit; font-weight:700; font-size:14px; background:var(--amber); color:#1A0F05}
+.btn.sec{background:var(--surface-2); color:var(--fg); border:1px solid var(--line)}
+.btn.ghost{background:none; color:var(--muted)}
+.btn.danger{background:none; border:1px solid var(--rose); color:var(--rose)}
+.field{display:flex; flex-direction:column; gap:5px; font-size:12px; color:var(--muted)}
+.field input{background:var(--bg); border:1px solid var(--line); border-radius:12px; padding:11px 12px; color:var(--fg); font:inherit; font-size:14px}
+.field input.err{border-color:var(--rose)}
+.field small{color:var(--rose)}
+.card{border-radius:16px; padding:14px; background:linear-gradient(160deg, var(--surface-2), var(--surface)); border:1px solid var(--line)}
+.card .t{font-family:var(--display); font-size:24px; line-height:1}
+.skel{height:12px; border-radius:6px; background:linear-gradient(90deg, var(--surface-2) 0%, var(--line) 50%, var(--surface-2) 100%); background-size:200% 100%; animation:sh 1.4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion: reduce){ .skel{animation:none} }
+.empty{text-align:center; padding:12px 6px; color:var(--muted); font-size:13px}
+.empty b{display:block; font-family:var(--display); font-style:italic; font-weight:400; font-size:22px; color:var(--fg); margin-bottom:4px}
+.tabbar{display:grid; grid-template-columns:repeat(5,1fr); background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:8px 4px; font-size:10px; text-align:center; color:var(--muted)}
+.tabbar span.on{color:var(--amber)}
+.ticks{display:grid; grid-template-columns:repeat(30,1fr); gap:2px; height:16px}
+.ticks i{background:var(--line); border-radius:1px} .ticks i.d{background:var(--amber)}
+.screens{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin:12px 0}
+.screens div{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 14px; font-size:13.5px}
+.screens b{display:block; font-size:14px; margin-bottom:3px}
+.phase{display:grid; grid-template-columns:96px minmax(0,1fr); gap:14px; padding:13px 0; border-top:1px solid var(--line)}
+.phase .w{font-family:var(--mono); font-size:11px; color:var(--amber); padding-top:3px}
+.decisions{counter-reset:d; list-style:none; padding:0}
+.decisions li{counter-increment:d; display:grid; grid-template-columns:34px minmax(0,1fr); gap:10px; padding:12px 0; border-top:1px solid var(--line); margin:0}
+.decisions li::before{content:counter(d); font-family:var(--display); font-style:italic; font-size:26px; line-height:1; color:var(--amber)}
+.decisions b{display:block}
+</style>
+
+<div class="wrap">
+  <aside class="side"><nav aria-label="Sommaire">
+    <a href="#existant">1 · Existant</a><a href="#contraintes">2 · Contraintes</a><a href="#cdc">3 · Cahier des charges</a><a href="#regles">4 · Règles métier</a><a href="#archi">5 · Architecture</a><a href="#bdd">6 · Base de données</a><a href="#api">7 · API</a><a href="#design">8 · Design system</a><a href="#ecrans">9 · Écrans</a><a href="#plan">10 · Plan MVP</a><a href="#decisions">11 · Décisions</a>
+  </nav></aside>
+  <main>
+    <header>
+      <div class="eyebrow">Première mission · 18 novembre 2026 · aucun code écrit</div>
+      <h1>KINORA <span>— cahier des charges</span></h1>
+      <p class="lead">Your Life. Your Rhythm. Your Growth. Analyse de l'existant, spécification fonctionnelle, architecture, schéma de données, design system et plan MVP, à valider avant la première ligne de code.</p>
+    </header>
+
+    <section id="existant">
+      <h2>Ce qui existe déjà</h2>
+      <div class="tbl"><table>
+        <tr><th>Emplacement</th><th>Contenu</th><th>Utilité pour MyLife</th></tr>
+        <tr><td>Bureau · <code>Kinora.pdf</code></td><td>39 pages imprimées d'une conversation « Améliorer idée application personnelle » : le brief KINORA, une photo d'un Coran sur un pupitre en lumière chaude, et une planche d'inspiration (écrans sombres brun-noir, titres en serif italique, accents orange, cartes vitrées).</td><td>C'est la meilleure source sur le rendu que tu veux. Le design system ci-dessous en part directement (dark <b>chaud</b> plutôt que graphite froid, serif italique, ambre).</td></tr>
+        <tr><td>Bureau · <code>react_app/my-react-app</code></td><td>Gabarit Vite + React 19 vierge (juillet).</td><td>Aucune. Pas réutilisable pour du mobile Expo.</td></tr>
+        <tr><td>Prototype KINORA (artefact d'aujourd'hui)</td><td>14 écrans jouables, journal d'événements, dossier.</td><td>Base des parcours et du moteur de découverte. L'identité visuelle sera refaite selon la planche d'inspiration.</td></tr>
+        <tr><td><code>Documents\</code></td><td>Aucun dossier <code>kinora</code> ni <code>mylife</code>.</td><td>On part d'un dépôt neuf. Rien à préserver ni à casser.</td></tr>
+        <tr><td>Dépôt Noushi Eats</td><td>Express + Prisma + Postgres, modules par domaine, JWT + <code>tokenVersion</code>, registre de réglages, tests <code>node --test</code> + supertest.</td><td>Modèle d'organisation à recopier (tu le maîtrises). On n'y touche pas.</td></tr>
+      </table></div>
+      <h3>Technologies installées</h3>
+      <p>Node 24.18 LTS, npm 11.16, Git 2.52, Python, Docker Desktop (non utilisé : Postgres tourne en natif), PostgreSQL natif Windows (<code>psql</code> hors PATH). Expo non installé, ce qui est normal (<code>npx create-expo-app</code>).</p>
+    </section>
+
+    <section id="contraintes">
+      <h2>Contraintes identifiées</h2>
+      <div class="note warn"><b>Musique : pas d'API exploitable aujourd'hui.</b> Spotify a restreint l'accès étendu à des cas d'usage « établis » (mai 2025), puis en février 2026 a limité le mode développement à 5 utilisateurs autorisés avec compte Premium, et retiré plusieurs endpoints dont les recommandations. Deezer a suspendu son API en 2025 et revoyait encore les conditions fin 2025. Je n'ai pas trouvé de réouverture confirmée.
+        <br><b>Conséquence :</b> le MVP n'intègre aucune API musicale. Il s'appuie sur un catalogue rédigé par nous, des métadonnées et pochettes ouvertes (MusicBrainz, Cover Art Archive), et de simples <b>liens de recherche</b> vers Spotify, Deezer et YouTube Music. Ce ne sont pas des intégrations, et l'interface ne prétendra pas le contraire.</div>
+      <ul>
+        <li><b>Mémoire vive 7,8 Go souvent pleine</b> : pas d'émulateur Android. Test sur ton téléphone avec Expo Go. Les notifications push distantes demandent un <i>development build</i> (EAS) sur Android récent ; les notifications locales marchent dans Expo Go.</li>
+        <li><b>iOS</b> : push en production = compte Apple Developer payant. Android d'abord.</li>
+        <li><b>Hébergement</b> : un serveur qui tourne en continu est nécessaire pour les rappels (tâche planifiée). À choisir avant le sprint Rappels.</li>
+        <li><b>Données sensibles</b> : la pratique religieuse est une donnée sensible (RGPD art. 9 et loi guinéenne L/2016/037 sur la cybersécurité et les données personnelles). Elle ne quitte jamais le schéma personnel, et n'apparaît dans les analytiques que si l'utilisateur l'autorise.</li>
+        <li><b>Temps disponible</b> : MyLife se fait en parallèle du stage. Le plan est découpé pour pouvoir s'arrêter proprement à chaque sprint.</li>
+      </ul>
+    </section>
+
+    <section id="cdc">
+      <h2>Cahier des charges fonctionnel</h2>
+      <p><b>Utilisateur principal :</b> une personne qui veut entretenir plusieurs pratiques (spirituelle, lecture, sport, apprentissage) à son propre rythme, sans application qui la culpabilise. MVP : toi, puis 10 à 30 testeurs.</p>
+      <div class="tbl"><table>
+        <tr><th>Module</th><th>MVP</th><th>Plus tard</th></tr>
+        <tr><td><b>Compte</b></td><td>Inscription e-mail + mot de passe, connexion, déconnexion de tous les appareils, mot de passe oublié, fuseau horaire.</td><td>Connexion Google/Apple.</td></tr>
+        <tr><td><b>Home</b></td><td>Salutation + date, « À reprendre » (activités au-delà de leur délai), 3 prochaines tâches, découverte du jour, 5 dernières activités, raccourcis. Personnalisation : afficher/masquer et réordonner les blocs.</td><td>Blocs ajoutés par l'utilisateur.</td></tr>
+        <tr><td><b>Activities</b></td><td>Création illimitée ; nom, description, catégorie, type, fréquence souhaitée, délai avant rappel, priorité, statut (active, en pause, archivée), historique. Types : générique, lecture de livre, lecture du Coran, sport, apprentissage.</td><td>Objectifs chiffrés (ex. finir le livre en décembre), types personnalisés.</td></tr>
+        <tr><td><b>Smart Reminders</b></td><td>Rappel d'inactivité par activité, heure préférée, heures silencieuses, plafond quotidien, report, désactivation, texte personnalisé, historique.</td><td>Créneau ajusté selon l'efficacité observée.</td></tr>
+        <tr><td><b>Tasks</b></td><td>Tâches ponctuelles séparées des activités : priorité, échéance, catégorie, statut, projet, un niveau de sous-tâches, rappel d'échéance.</td><td>Tâches répétitives, vue calendrier.</td></tr>
+        <tr><td><b>Discover</b></td><td>Une découverte par catégorie active et par jour ; musique : album, morceau et artiste du jour avec contexte et genre ; Favori, À écouter plus tard, Pas intéressé, liens externes ; ratio 70/30 réglable ; jamais deux fois la même.</td><td>Ajustement automatique du ratio, enrichissement par source externe.</td></tr>
+        <tr><td><b>Progress</b></td><td>Historique, semaines et mois, activités les plus pratiquées, activités <i>en pause</i> (jamais « délaissées » dans l'interface), progression des livres, statistiques Discover.</td><td>Observations rédigées (Insights).</td></tr>
+        <tr><td><b>Settings</b></td><td>Profil, préférences, notifications, catégories Discover, préférences musicales, confidentialité et consentement analytique, export JSON, suppression du compte, thème.</td><td>Export CSV.</td></tr>
+        <tr><td><b>Analytics</b></td><td>Collecte des 12 événements, tableau de bord interne (page web d'administration) avec chiffres agrégés.</td><td>Expérimentations sur les règles.</td></tr>
+      </table></div>
+      <h3>Parcours clés</h3>
+      <ol>
+        <li><b>Premier lancement</b> : bienvenue → choix des pratiques suggérées (cases à cocher, dont « Lecture du Coran ») → réglage du rythme de chacune → compte → consentement analytique → Home déjà remplie.</li>
+        <li><b>Enregistrer une séance</b> : Home ou fiche activité → « Enregistrer » → formulaire propre au type (pages, livre, durée) → Home mise à jour.</li>
+        <li><b>Recevoir un rappel</b> : notification → fiche activité → enregistrer, reporter de 1 ou 3 jours, ou désactiver.</li>
+        <li><b>Découvrir</b> : Discover → carte du jour → Favori, Plus tard ou Pas intéressé → ouvrir sur la plateforme de son choix.</li>
+        <li><b>Reprendre le contrôle</b> : Settings → Confidentialité → exporter ou supprimer.</li>
+      </ol>
+    </section>
+
+    <section id="regles">
+      <h2>Règles métier</h2>
+      <h3>Activités et types extensibles</h3>
+      <p>Chaque activité a un <code>type</code>. Chaque type déclare dans un <b>registre côté serveur</b> (même principe que <code>settings.registry.js</code> dans Noushi) ce qu'une séance enregistre. La séance stocke ces données dans une colonne JSON, validée par le schéma Zod du type. Ajouter un type = ajouter une entrée au registre, sans migration.</p>
+<pre>// backend/src/modules/activities/activityTypes.registry.js
+quran:   { label: 'Lecture du Coran', sensitive: true,
+           log: z.object({ pages: z.number().int().min(1).max(604), fromSurah: z.number().int().min(1).max(114).optional() }) },
+reading: { label: 'Lecture',  log: z.object({ bookTitle: z.string(), pagesRead: z.number().int().positive(), currentPage: z.number().int().optional() }) },
+workout: { label: 'Sport',    log: z.object({ kind: z.string(), durationMin: z.number().int().positive() }) },
+learning:{ label: 'Apprentissage', log: z.object({ topic: z.string(), durationMin: z.number().int().positive() }) },
+generic: { label: 'Autre',    log: z.object({ note: z.string().max(500) }).partial() }</pre>
+      <h3>Rappel d'inactivité : l'algorithme</h3>
+      <p>Exemple : lecture du Coran, délai 5 jours, heure préférée 6 h 30, heures silencieuses 22 h – 6 h, fuseau Africa/Conakry.</p>
+      <ol>
+        <li>Chaque séance enregistrée met à jour <code>activity.lastDoneAt</code> (dans la même transaction que le log).</li>
+        <li>Une tâche planifiée tourne toutes les 15 minutes et sélectionne les rappels actifs où <code>now − lastDoneAt ≥ délai</code>, sans report en cours.</li>
+        <li>Anti-répétition : un rappel n'est envoyé <b>qu'une fois par période d'inactivité</b>. Si <code>lastNotifiedAt &gt; lastDoneAt</code>, on n'en renvoie un que si l'utilisateur a choisi une relance (par défaut : aucune).</li>
+        <li>Horaire : envoi au prochain créneau préféré hors heures silencieuses. Plafond global (3 par jour par défaut) ; les rappels en trop passent au lendemain, triés par priorité.</li>
+        <li>Envoi via Expo Push, puis écriture dans <code>Notification</code> (historique) et événement <code>reminder_sent</code>.</li>
+        <li>Report : <code>snoozedUntil</code> = maintenant + 1 ou 3 jours. Désactivation : <code>enabled = false</code>. Aucun rappel n'est quotidien par défaut.</li>
+      </ol>
+      <p class="muted">Ton : « Ça fait 6 jours depuis ta dernière lecture. Quelques pages aujourd'hui ? » Jamais de série perdue, de compteur rouge ni de reproche.</p>
+      <h3>Découvertes</h3>
+      <ul>
+        <li>Une découverte par catégorie active et par jour, attribuée au premier affichage du jour, puis figée.</li>
+        <li>70 % des tirages musicaux viennent des genres et artistes appréciés, 30 % de genres peu ou pas vus. Le ratio est un réglage (Settings) borné entre 0 et 60 %.</li>
+        <li>Jamais deux fois la même découverte (contrainte unique en base). « Pas intéressé » exclut aussi l'artiste pendant 90 jours.</li>
+        <li>Les règles de sélection vivent dans un module isolé et versionné (<code>discover/rules/v1.js</code>). Changer de règle ne touche ni l'API ni l'application.</li>
+      </ul>
+      <h3>Tâches vs activités</h3>
+      <p>Une tâche se termine une fois (« Renouveler le passeport »). Une activité se pratique indéfiniment à un rythme (« Sport, 3 fois par semaine »). Deux modules et deux tables, sans conversion de l'une à l'autre au MVP.</p>
+    </section>
+
+    <section id="archi">
+      <h2>Architecture technique</h2>
+      <div class="mermaid-box"><pre class="mermaid">
+flowchart LR
+  subgraph M["mobile · Expo + Expo Router"]
+    S[Écrans] --> H[hooks TanStack Query]
+    H --> A[services/api.js<br/>JWT dans SecureStore]
+    S --> TR[services/tracker.js]
+  end
+  subgraph B["backend · Express + Prisma"]
+    RT[routes → Zod → controller → service → repository]
+    EV[module analytics]
+    JOB[jobs node-cron<br/>rappels 15 min · agrégats nuit]
+  end
+  DB[(Postgres<br/>schéma public)]
+  AN[(Postgres<br/>schéma analytics)]
+  A --> RT --> DB
+  TR --> EV --> AN
+  JOB --> DB
+  JOB --> X[Expo Push] --> M
+      </pre></div>
+<pre>mylife/
+  mobile/src/
+    app/           Expo Router : (auth)/, (tabs)/home, activities/[id], discover, tasks, settings…
+    features/      auth, home, activities, reminders, tasks, discover, progress, settings
+    components/    Button, Card, Field, Sheet, EmptyState, Skeleton, RhythmStrip…
+    services/      api.js, tracker.js, notifications.js
+    hooks/ theme/ utils/
+  backend/src/
+    modules/       auth, users, activities, reminders, tasks, discover, progress, analytics, privacy
+    jobs/          reminders.job.js, nightly.job.js
+    middlewares/   requireAuth, validate, errorHandler, rateLimit
+    services/      push.service.js (Expo)
+    config/ utils/
+  backend/prisma/  schema.prisma, migrations/, seed.js (catalogue Discover)</pre>
+      <h3>Décisions et raisons</h3>
+      <div class="tbl"><table>
+        <tr><th>Sujet</th><th>Choix</th><th>Pourquoi</th></tr>
+        <tr><td>Navigation</td><td>Expo Router</td><td>Routes = fichiers, comme une app web ; c'est le défaut des nouveaux projets Expo.</td></tr>
+        <tr><td>Données côté mobile</td><td>TanStack Query</td><td>Cache, rechargement et états chargement/erreur gérés pour toi. Pas de Redux.</td></tr>
+        <tr><td>Langage</td><td>JavaScript + JSDoc</td><td>Comme demandé ; passage à TypeScript possible plus tard.</td></tr>
+        <tr><td>Auth</td><td>JWT Bearer + <code>tokenVersion</code>, bcrypt</td><td>Le modèle de Noushi, que tu connais. Jeton stocké dans <code>expo-secure-store</code>.</td></tr>
+        <tr><td>Tâches planifiées</td><td><code>node-cron</code> dans le serveur</td><td>Un seul serveur, pas besoin de Redis. Verrou Postgres (<code>pg_try_advisory_lock</code>) pour éviter un double envoi.</td></tr>
+        <tr><td>Analytique</td><td>Schéma Postgres séparé, identifiant pseudonyme</td><td>Séparation réelle sans deuxième base. Rôle Postgres distinct en production.</td></tr>
+        <tr><td>Erreurs</td><td>Classe <code>AppError(status, code, message)</code> + middleware unique</td><td>Format JSON stable : <code>{ error: { code, message, details } }</code>. Les logs ne contiennent ni mot de passe, ni jeton, ni contenu d'activité.</td></tr>
+        <tr><td>Tests</td><td><code>node --test</code> + supertest sur base de test dédiée</td><td>Même outillage que Noushi.</td></tr>
+      </table></div>
+    </section>
+
+    <section id="bdd">
+      <h2>Base de données</h2>
+      <div class="mermaid-box"><pre class="mermaid">
+erDiagram
+  User ||--|| UserPreference : "1-1"
+  User ||--o{ DeviceToken : "appareils"
+  User ||--o{ ActivityCategory : "perso"
+  ActivityCategory ||--o{ Activity : "classe"
+  User ||--o{ Activity : "possède"
+  Activity ||--o{ ActivityLog : "séances"
+  Activity ||--o| ActivityReminder : "0 ou 1"
+  User ||--o{ Notification : "reçoit"
+  ActivityReminder ||--o{ Notification : "historique"
+  User ||--o{ Project : "possède"
+  Project ||--o{ Task : "regroupe"
+  User ||--o{ Task : "possède"
+  Task ||--o{ Task : "sous-tâches"
+  Discovery ||--o{ DiscoveryAssignment : "proposée"
+  User ||--o{ DiscoveryAssignment : "reçoit"
+  DiscoveryAssignment ||--o{ DiscoveryInteraction : "gestes"
+  User ||--o{ SavedDiscovery : "favoris / plus tard"
+  Discovery ||--o{ SavedDiscovery : ""
+      </pre></div>
+      <h3>Chaque entité, justifiée</h3>
+      <div class="tbl"><table>
+        <tr><th>Entité demandée</th><th>Décision</th><th>Justification</th></tr>
+        <tr><td>User</td><td><span class="tag s">gardée</span></td><td>email unique, passwordHash, timezone, tokenVersion, consentAnalytics, analyticsId (UUID aléatoire).</td></tr>
+        <tr><td>UserPreference</td><td><span class="tag s">gardée</span></td><td>1-1 avec User : thème, catégories Discover actives, exploreRatio (0,30), heures silencieuses, plafond de rappels, blocs Home (JSON).</td></tr>
+        <tr><td>ActivityCategory</td><td><span class="tag s">gardée</span></td><td>Catégories système (<code>userId</code> nul) + catégories créées par l'utilisateur. Unique <code>(userId, name)</code>.</td></tr>
+        <tr><td>Activity</td><td><span class="tag s">gardée</span></td><td>type, frequencyCount + frequencyUnit (ex. 3 / semaine), priority, status, <code>lastDoneAt</code> (dénormalisé pour les rappels), createdAt, updatedAt.</td></tr>
+        <tr><td>ActivityLog</td><td><span class="tag s">gardée</span></td><td>doneAt, status (done / skipped), <code>data</code> JSON validé par le type. Index <code>(activityId, doneAt DESC)</code>.</td></tr>
+        <tr><td>ActivityReminder</td><td><span class="tag s">gardée</span></td><td>0 ou 1 par activité (unique activityId) : thresholdDays, preferredTime, customMessage, enabled, snoozedUntil, lastNotifiedAt.</td></tr>
+        <tr><td>ReminderHistory + Notification</td><td><span class="tag a">fusionnées</span></td><td>Une seule table <code>Notification</code> (kind : reminder, task_due, discovery ; reminderId nullable ; sentAt, openedAt, outcome). Deux tables auraient stocké deux fois chaque rappel.</td></tr>
+        <tr><td>Project, Task</td><td><span class="tag s">gardées</span></td><td>Task : priority, dueAt, status, category (texte court), parentId (un niveau imposé par le service), completedAt.</td></tr>
+        <tr><td>Discovery</td><td><span class="tag s">gardée</span></td><td>Catalogue partagé : category, kind (album, morceau, artiste, livre, citation…), title, creator, description, context, genres[], coverUrl, links JSON, source + licence.</td></tr>
+        <tr><td>DiscoveryCategory</td><td><span class="tag r">remplacée par un enum</span></td><td>7 catégories fixes définies par le produit, sans attribut propre. Une table n'apporterait rien ; on la créera si un jour un administrateur doit en ajouter.</td></tr>
+        <tr><td>(nouvelle) DiscoveryAssignment</td><td><span class="tag a">ajoutée</span></td><td>« Telle découverte proposée à tel utilisateur tel jour, dans tel tirage (proche/exploration), par telle version de règle. » Unique <code>(userId, discoveryId)</code> = anti-répétition garantie par la base.</td></tr>
+        <tr><td>DiscoveryInteraction</td><td><span class="tag s">gardée</span></td><td>Journal des gestes (viewed, liked, saved, skipped, not_interested, opened_link).</td></tr>
+        <tr><td>Favorite</td><td><span class="tag a">renommée SavedDiscovery</span></td><td>Deux listes demandées (Favoris et À écouter plus tard) : une table avec <code>list</code> enum, unique <code>(userId, discoveryId, list)</code>. L'état actuel, séparé du journal.</td></tr>
+        <tr><td>(nouvelle) DeviceToken</td><td><span class="tag a">ajoutée</span></td><td>Jeton Expo Push par appareil, supprimé quand Expo le déclare invalide.</td></tr>
+        <tr><td>AnalyticsEvent</td><td><span class="tag s">gardée, schéma séparé</span></td><td><code>analytics.Event</code> : analyticsId (pas de clé étrangère vers User), name, entityType, entityId, props JSON limité, occurredAt. Aucune donnée de contenu.</td></tr>
+      </table></div>
+      <h3>Suppression et historique</h3>
+      <ul>
+        <li>Supprimer un compte : <code>onDelete: Cascade</code> partout depuis User, puis suppression des événements par <code>analyticsId</code>. Aucune donnée restante.</li>
+        <li>Supprimer une activité : archivage par défaut (statut), suppression réelle sur demande explicite (cascade sur logs, rappel, notifications liées → <code>SetNull</code>).</li>
+        <li>Supprimer un projet : ses tâches restent, <code>projectId</code> passe à nul.</li>
+        <li>Chaque table a <code>createdAt</code> et <code>updatedAt</code> ; les journaux (logs, interactions, notifications) ne sont jamais modifiés, seulement ajoutés.</li>
+      </ul>
+<pre>model Activity {
+  id              Int              @id @default(autoincrement())
+  userId          Int
+  categoryId      Int?
+  name            String           @db.VarChar(80)
+  description     String?          @db.VarChar(500)
+  type            String           @default("generic")   // clé du registre
+  frequencyCount  Int              @default(1)
+  frequencyUnit   FrequencyUnit    @default(week)        // day | week | month
+  priority        Priority         @default(normal)
+  status          ActivityStatus   @default(active)      // active | paused | archived
+  lastDoneAt      DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category        ActivityCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  logs            ActivityLog[]
+  reminder        ActivityReminder?
+  @@index([userId, status])
+}</pre>
+    </section>
+
+    <section id="api">
+      <h2>Endpoints de l'API</h2>
+      <p class="muted">Tout est sous <code>/api/v1</code>, protégé par <code>requireAuth</code> sauf l'authentification. Chaque requête Prisma filtre par <code>userId</code> issu du jeton : une ressource d'un autre utilisateur répond 404 (pas 403, pour ne pas révéler qu'elle existe).</p>
+      <div class="tbl"><table>
+        <tr><th>Module</th><th>Routes</th></tr>
+        <tr><td>auth</td><td><code>POST /auth/register</code> · <code>POST /auth/login</code> · <code>POST /auth/logout-all</code> · <code>POST /auth/password/forgot</code> · <code>POST /auth/password/reset</code></td></tr>
+        <tr><td>me</td><td><code>GET/PATCH /me</code> · <code>GET/PATCH /me/preferences</code> · <code>POST/DELETE /me/devices</code> · <code>GET /me/export</code> · <code>DELETE /me</code></td></tr>
+        <tr><td>home</td><td><code>GET /home</code> (un seul appel qui assemble les blocs)</td></tr>
+        <tr><td>activities</td><td><code>GET/POST /activities</code> · <code>GET/PATCH/DELETE /activities/:id</code> · <code>GET/POST /activities/:id/logs</code> · <code>GET /activity-types</code> · <code>GET/POST /activity-categories</code></td></tr>
+        <tr><td>reminders</td><td><code>PUT/DELETE /activities/:id/reminder</code> · <code>POST /activities/:id/reminder/snooze</code> · <code>GET /notifications</code> · <code>POST /notifications/:id/opened</code></td></tr>
+        <tr><td>tasks</td><td><code>GET/POST /tasks</code> · <code>PATCH/DELETE /tasks/:id</code> · <code>POST /tasks/:id/complete</code> · <code>GET/POST /projects</code> · <code>PATCH/DELETE /projects/:id</code></td></tr>
+        <tr><td>discover</td><td><code>GET /discover/today</code> · <code>POST /discover/:assignmentId/interactions</code> · <code>GET/POST/DELETE /discover/saved</code></td></tr>
+        <tr><td>progress</td><td><code>GET /progress/summary?period=week|month</code> · <code>GET /progress/activities/:id</code> · <code>GET /progress/discover</code></td></tr>
+        <tr><td>analytics</td><td><code>POST /events</code> (lot de 50 max, ignoré si consentement refusé) · <code>GET /admin/analytics/*</code> (rôle admin)</td></tr>
+      </table></div>
+      <h3>Exemple d'échange</h3>
+<pre>POST /api/v1/activities/12/logs          Authorization: Bearer eyJ…
+{ "doneAt": "2026-11-18T06:40:00Z", "data": { "pages": 4, "fromSurah": 18 } }
+
+201 Created
+{ "log": { "id": 311, "doneAt": "2026-11-18T06:40:00Z", "data": { "pages": 4, "fromSurah": 18 } },
+  "activity": { "id": 12, "lastDoneAt": "2026-11-18T06:40:00Z", "dueInDays": 5 } }</pre>
+      <p class="muted">Côté serveur : Zod valide la forme générale, le service charge l'activité de l'utilisateur, valide <code>data</code> avec le schéma du type <code>quran</code>, puis écrit le log et met à jour <code>lastDoneAt</code> en une transaction. Côté mobile, TanStack Query invalide les caches <code>activities</code> et <code>home</code> : la Home se met à jour toute seule.</p>
+      <h3>Sécurité</h3>
+      <ul>
+        <li>bcrypt (coût 12), mot de passe ≥ 10 caractères, limitation de débit sur <code>/auth/*</code>, <code>helmet</code>, CORS restreint, HTTPS obligatoire en production.</li>
+        <li>Secrets uniquement en variables d'environnement (<code>.env</code> ignoré par Git, <code>.env.example</code> documenté).</li>
+        <li>Chiffrement au repos : disque de l'hébergeur. Les notes libres d'activités sensibles sont en plus chiffrées par l'application (AES-256-GCM).</li>
+        <li>Tests d'isolation : pour chaque ressource, un test vérifie qu'un utilisateur B reçoit 404 sur les données de A.</li>
+      </ul>
+      <h3>Événements analytiques</h3>
+<pre>{ "name": "activity_completed", "occurredAt": "…", "entityType": "activity", "entityId": 12,
+  "props": { "activityType": "quran", "daysSinceLast": 6, "viaReminder": true } }
+// jamais : nom de l'activité, pages, titre du livre, notes</pre>
+    </section>
+
+    <section id="design">
+      <h2>Design system</h2>
+      <p>Direction : <b>dark chaud et cinématographique</b>, tirée de ta planche d'inspiration. Fond brun-noir plutôt que gris pur, titres en serif italique, un seul accent ambre, des cartes à léger dégradé. La photo du Coran dans la lumière du matin donne le ton des visuels éditoriaux : lumière chaude, matière, calme.</p>
+      <div class="board">
+        <div class="spec"><div class="mono">Couleurs</div>
+          <div class="sw">
+            <div style="background:#13110F;color:#F1EADF">bg 13110F</div><div style="background:#1D1A17;color:#F1EADF">surface</div><div style="background:#282420;color:#F1EADF">surface-2</div>
+            <div style="background:#F1EADF;color:#13110F">texte</div><div style="background:#E39A4C;color:#1A0F05">ambre</div><div style="background:#7FB39A;color:#0B1A13">sauge</div>
+          </div>
+          <p class="muted" style="font-size:12.5px;margin:0">Ambre = action et « fait ». Sauge = succès discret. Rose = erreur seulement. Mode clair ivoire disponible.</p></div>
+        <div class="spec"><div class="mono">Typographie</div>
+          <div style="font-family:var(--display);font-style:italic;font-size:34px;line-height:1">Bonjour Ibrahima</div>
+          <div style="font-weight:700">Titre de section · Manrope 17/600</div>
+          <div class="muted" style="font-size:14px">Texte courant · Manrope 15/400</div>
+          <div class="mono" style="text-transform:none">6 jours · 4 pages · Plex Mono</div></div>
+        <div class="spec"><div class="mono">Espacements et formes</div>
+          <div style="font-size:13px">Échelle 4 · 8 · 12 · 16 · 24 · 32 · 48<br>Rayons : champ 12, carte 16–20, feuille 28<br>Marge écran 20, zone tactile ≥ 44 px</div></div>
+        <div class="spec"><div class="mono">Boutons</div>
+          <button class="btn" type="button">Enregistrer la séance</button>
+          <button class="btn sec" type="button">Reporter</button>
+          <div style="display:flex;gap:8px"><button class="btn ghost" type="button">Annuler</button><button class="btn danger" type="button">Supprimer</button></div></div>
+        <div class="spec"><div class="mono">Champs</div>
+          <label class="field">Pages lues<input id="ds-pages" value="4" inputmode="numeric"></label>
+          <label class="field">Livre<input id="ds-book" class="err" value=""><small>Indique le titre du livre.</small></label></div>
+        <div class="spec"><div class="mono">Carte d'activité</div>
+          <div class="card"><div class="mono" style="color:var(--amber)">À reprendre · 6 jours</div><div class="t" style="margin:6px 0">Lecture du Coran</div>
+          <div class="ticks"><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i class="d"></i><i></i><i></i><i class="d"></i><i class="d"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="spec"><div class="mono">Chargement</div><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div>
+          <p class="muted" style="font-size:12.5px;margin:0">Squelettes à la forme du contenu, jamais de spinner plein écran.</p></div>
+        <div class="spec"><div class="mono">État vide</div><div class="empty"><b>Aucune activité pour l'instant</b>Ajoute ce que tu veux entretenir, à ton rythme.</div><button class="btn sec" type="button">Ajouter une activité</button></div>
+        <div class="spec"><div class="mono">Erreur</div><div class="note warn" style="margin:0;font-size:13px">Connexion impossible. Tes séances sont gardées sur le téléphone et seront envoyées au retour du réseau.</div><button class="btn sec" type="button">Réessayer</button></div>
+        <div class="spec"><div class="mono">Navigation</div><div class="tabbar"><span class="on">Home</span><span>Activités</span><span>Découvrir</span><span>Tâches</span><span>Moi</span></div>
+          <p class="muted" style="font-size:12.5px;margin:0">5 onglets. Progrès et Réglages sous « Moi ». Saisie dans une feuille modale qui monte du bas.</p></div>
+        <div class="spec"><div class="mono">Modale (feuille)</div><div class="card" style="border-radius:24px 24px 12px 12px"><div style="width:36px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 10px"></div><b>Reporter le rappel</b><p class="muted" style="font-size:13px;margin:4px 0 10px">Lecture du Coran</p><div style="display:flex;gap:8px"><button class="btn sec" type="button" style="flex:1">1 jour</button><button class="btn sec" type="button" style="flex:1">3 jours</button></div></div></div>
+        <div class="spec"><div class="mono">Mouvement</div><div style="font-size:13px">Entrée d'écran : fondu + 8 px, 280 ms. Validation d'une séance : la case de la pellicule s'allume + vibration légère. Rien d'autre ne bouge. Coupé si « réduire les animations ».</div></div>
+      </div>
+      <p class="muted">En code : <code>mobile/src/theme/tokens.js</code> (couleurs, typo, espacements, rayons) et des composants de <code>components/</code> qui n'utilisent que ces jetons.</p>
+    </section>
+
+    <section id="ecrans">
+      <h2>Écrans</h2>
+      <p>Chaque écran a trois états dessinés : chargement (squelette), vide (invitation à agir), erreur (cause + action). Le prototype KINORA sert de base de parcours ; il sera repris dans la nouvelle direction visuelle.</p>
+      <div class="screens">
+        <div><b>Bienvenue</b>3 écrans, puis choix des pratiques suggérées.</div>
+        <div><b>Connexion / inscription</b>E-mail, mot de passe, consentement analytique séparé.</div>
+        <div><b>Home</b>Salutation + date, À reprendre, tâches, découverte, récent. Bouton « Personnaliser ».</div>
+        <div><b>Activités</b>Liste avec pellicule 30 jours, filtres par catégorie et statut.</div>
+        <div><b>Fiche activité</b>Historique, statistiques du type (pages, livres, durées), rappel.</div>
+        <div><b>Enregistrer une séance</b>Feuille modale, champs du type, 2 gestes minimum.</div>
+        <div><b>Créer / modifier une activité</b>Type, rythme, priorité, rappel en une page.</div>
+        <div><b>Rappels</b>Heures silencieuses, plafond, historique des notifications.</div>
+        <div><b>Tâches</b>Liste par échéance, filtres projet / priorité, terminées repliées.</div>
+        <div><b>Tâche et projet</b>Détail, sous-tâches, rappel d'échéance.</div>
+        <div><b>Découvrir</b>Cartes du jour par catégorie, pochettes en grand.</div>
+        <div><b>Musique du jour</b>Album, morceau, artiste ; contexte, genre, liens.</div>
+        <div><b>Mes listes</b>Favoris et À écouter plus tard.</div>
+        <div><b>Progrès</b>Semaine / mois, plus pratiquées, en pause, livres, découvertes.</div>
+        <div><b>Réglages</b>Profil, préférences, notifications, Discover, musique, thème.</div>
+        <div><b>Confidentialité</b>Consentement, ce qui est collecté, export, suppression.</div>
+      </div>
+    </section>
+
+    <section id="plan">
+      <h2>Plan de développement MVP</h2>
+      <p>Sprints d'environ deux semaines. Chaque sprint se termine par : tests verts, documentation du module, liste de ce qui n'est pas fini.</p>
+      <div class="phase"><div class="w">Sprint 0</div><div><b>Fondations</b> Dépôt, <code>backend</code> (Express, Prisma, gestion d'erreurs, tests), <code>mobile</code> (Expo, Router, jetons de thème, composants de base), base <code>mylife</code> + <code>mylife_test</code>.</div></div>
+      <div class="phase"><div class="w">Sprint 1</div><div><b>Authentification + Home vide</b> Inscription, connexion, déconnexion globale, mot de passe oublié, tests d'isolation ; Home avec états vides.</div></div>
+      <div class="phase"><div class="w">Sprint 2</div><div><b>Activities</b> Registre des types, CRUD, séances, pellicule, Home « À reprendre » et « Récent ».</div></div>
+      <div class="phase"><div class="w">Sprint 3</div><div><b>Smart Reminders</b> Job planifié, heures silencieuses, plafond, report, Expo Push (development build), historique. Tests de l'algorithme avec horloge simulée.</div></div>
+      <div class="phase"><div class="w">Sprint 4</div><div><b>Tasks</b> Projets, priorités, échéances, sous-tâches, rappel d'échéance.</div></div>
+      <div class="phase"><div class="w">Sprint 5</div><div><b>Discover</b> Catalogue initial (≈ 200 fiches), règles v1, 70/30, anti-répétition, listes, liens.</div></div>
+      <div class="phase"><div class="w">Sprint 6</div><div><b>Progress + Analytics</b> Statistiques, collecte des événements, tableau de bord interne.</div></div>
+      <div class="phase"><div class="w">Sprint 7</div><div><b>Settings + validation</b> Préférences, export, suppression, revue de sécurité, tests de parcours sur téléphone, bêta fermée.</div></div>
+    </section>
+
+    <section id="decisions" style="border-bottom:0">
+      <h2>Décisions à valider</h2>
+      <ol class="decisions">
+        <li><div><span class="tag s">validé · KINORA</span> <b>Le nom : MyLife ou KINORA ?</b> « MyLife » est très répandu (applications et marques existantes) : difficile à trouver dans les stores et à déposer. KINORA est distinctif. Le choix fixe le nom du dépôt.</div></li>
+        <li><div><span class="tag s">validé · Documents\kinora</span> <b>Le dépôt</b> : <code>Documents\mylife</code> (ou <code>kinora</code>), un seul dépôt avec <code>mobile/</code> et <code>backend/</code>, sur GitHub en privé ?</div></li>
+        <li><div><span class="tag s">validé · sombre chaud</span> <b>La direction visuelle</b> : dark chaud d'après ta planche (cette page), plutôt que le graphite + émeraude du prototype KINORA ?</div></li>
+        <li><div><b>La musique sans API</b> au MVP : catalogue rédigé + liens de recherche vers Spotify, Deezer, YouTube Music. Et qui écrit les premières fiches (toi, moi en brouillon que tu relis, ou les deux) ?</div></li>
+        <li><div><b>Le Coran et les autres pratiques sensibles</b> : exclues par défaut des analytiques (seul « activité terminée » sans type), sauf accord explicite ?</div></li>
+        <li><div><span class="tag s">validé · Android d'abord</span> <b>La plateforme cible</b> : Android d'abord (Expo Go + development build), iOS plus tard ?</div></li>
+        <li><div><b>L'hébergement</b> du backend pour les rappels : à décider avant le sprint 3 (je te présenterai 2 ou 3 options chiffrées).</div></li>
+        <li><div><b>La langue de l'application</b> : français seulement au MVP, ou français + anglais dès le départ (plus de travail à chaque écran) ?</div></li>
+        <li><div><b>Les comptes</b> : MyLife est-il prévu pour d'autres personnes que toi, à terme (cela justifie l'analytique et la suppression de compte), ou d'abord pour toi seul ?</div></li>
+      </ol>
+    </section>
+  </main>
+</div>

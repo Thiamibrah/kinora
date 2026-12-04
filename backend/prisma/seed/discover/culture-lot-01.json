@@ -1,0 +1,203 @@
+{
+  "lot": "culture-01",
+  "redige": "2026-12-02, rédigé par Claude",
+  "regle": "Histoire, sciences et géographie, avec une attention à l'Afrique de l'Ouest et à la Guinée.",
+  "verification": "Charte du Manden vérifiée en ligne (UNESCO, liste représentative 2009 ; date 1235 ou 1236 selon les sources). Le reste vérifié de mémoire.",
+  "fiches": [
+    {
+      "id": "cul-001",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "La Charte du Manden",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "histoire",
+        "Afrique de l'Ouest",
+        "empire du Mali"
+      ],
+      "description": "Proclamée à Kurukan Fuga au début du XIIIe siècle par Soundiata Keïta et ses conseillers : paix sociale, éducation, abolition de l'esclavage par razzia.",
+      "context": "L'une des plus anciennes « constitutions » connues, transmise oralement ; inscrite au patrimoine immatériel de l'UNESCO en 2009.",
+      "wiki": "fr|Charte du Manden",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/%DF%9E%DF%99%DF%8E%DF%AC%DF%9E%DF%8A%DF%B2%DF%AC%DF%9D%DF%8E%DF%A5%DF%8A%DF%AB_%DF%98%DF%8F%DF%B2%DF%AC%DF%98%DF%8A.jpg/640px-%DF%9E%DF%99%DF%8E%DF%AC%DF%9E%DF%8A%DF%B2%DF%AC%DF%9D%DF%8E%DF%A5%DF%8A%DF%AB_%DF%98%DF%8F%DF%B2%DF%AC%DF%98%DF%8A.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Charte du Manden »"
+      }
+    },
+    {
+      "id": "cul-002",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "Le pèlerinage de Mansa Moussa",
+      "creator": null,
+      "year": 1324,
+      "genres": [
+        "histoire",
+        "empire du Mali"
+      ],
+      "description": "L'empereur du Mali traverse le Sahara jusqu'à La Mecque avec une caravane chargée d'or.",
+      "context": "Son passage au Caire aurait fait baisser le cours de l'or : le Mali entre dans l'imaginaire du monde entier.",
+      "wiki": "fr|Mansa Moussa",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Kanga_Moussa_Atlas_Catalan.jpg/640px-Kanga_Moussa_Atlas_Catalan.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Mansa Moussa »"
+      }
+    },
+    {
+      "id": "cul-003",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "Le « non » de la Guinée",
+      "creator": null,
+      "year": 1958,
+      "genres": [
+        "histoire",
+        "Guinée",
+        "indépendances"
+      ],
+      "description": "Au référendum du 28 septembre 1958, la Guinée refuse la Communauté française ; elle proclame son indépendance le 2 octobre.",
+      "context": "Premier pays d'Afrique francophone subsaharienne à devenir indépendant.",
+      "wiki": "fr|Drapeau de la Guinée",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Flag_of_Guinea.svg/langfr-330px-Flag_of_Guinea.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Drapeau de la Guinée »"
+      }
+    },
+    {
+      "id": "cul-004",
+      "category": "culture",
+      "kind": "géographie",
+      "title": "Le Fouta-Djalon, château d'eau de l'Afrique de l'Ouest",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "géographie",
+        "Guinée"
+      ],
+      "description": "Ce massif de Moyenne-Guinée voit naître le Bafing (qui devient le Sénégal) et la Gambie ; le Niger naît non loin, dans les hauteurs du sud du pays.",
+      "context": "D'où le surnom de la Guinée : « château d'eau de l'Afrique de l'Ouest ».",
+      "wiki": "fr|Fouta-Djalon",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Guinea_Highlands_map.png/640px-Guinea_Highlands_map.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Fouta-Djalon »"
+      }
+    },
+    {
+      "id": "cul-005",
+      "category": "culture",
+      "kind": "science",
+      "title": "La double hélice de l'ADN",
+      "creator": "Watson, Crick, Franklin, Wilkins",
+      "year": 1953,
+      "genres": [
+        "science",
+        "biologie"
+      ],
+      "description": "L'ADN est formé de deux brins enroulés qui se répondent : chaque brin peut servir de modèle pour copier l'autre.",
+      "context": "La découverte s'appuyait sur les images de diffraction de Rosalind Franklin, longtemps peu créditée.",
+      "wiki": "fr|Acide désoxyribonucléique",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/DNA_structure_and_bases_FR.svg/langfr-330px-DNA_structure_and_bases_FR.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Acide désoxyribonucléique »"
+      }
+    },
+    {
+      "id": "cul-006",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "Ibn Khaldoun et la Muqaddima",
+      "creator": "Ibn Khaldoun",
+      "year": 1377,
+      "genres": [
+        "histoire",
+        "sociologie",
+        "monde musulman"
+      ],
+      "description": "Un savant de Tunis cherche des lois derrière l'ascension et la chute des dynasties, avec la notion de « asabiyya » (cohésion du groupe).",
+      "context": "Souvent présenté comme un précurseur de la sociologie et de l'histoire économique.",
+      "wiki": "fr|Ibn Khaldoun",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Bust_of_Ibn_Khaldun_%28Casbah_of_Bejaia%2C_Algeria%29.jpg/640px-Bust_of_Ibn_Khaldun_%28Casbah_of_Bejaia%2C_Algeria%29.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Ibn Khaldoun »"
+      }
+    },
+    {
+      "id": "cul-007",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "Les manuscrits de Tombouctou",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "histoire",
+        "Afrique de l'Ouest",
+        "savoir"
+      ],
+      "description": "Des milliers de manuscrits d'astronomie, de médecine, de droit et de théologie, copiés et conservés par des familles pendant des siècles.",
+      "context": "La preuve d'une tradition écrite savante ancienne en Afrique de l'Ouest.",
+      "wiki": "fr|Manuscrits de Tombouctou",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Timbuktu-manuscripts-astronomy-mathematics.jpg/640px-Timbuktu-manuscripts-astronomy-mathematics.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Manuscrits de Tombouctou »"
+      }
+    },
+    {
+      "id": "cul-008",
+      "category": "culture",
+      "kind": "science",
+      "title": "La photosynthèse",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "science",
+        "biologie"
+      ],
+      "description": "Les plantes captent la lumière pour fabriquer du sucre à partir d'eau et de CO₂, et rejettent de l'oxygène.",
+      "context": "Presque toute la vie sur Terre dépend, directement ou non, de ce mécanisme.",
+      "wiki": "fr|Photosynthèse",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Photosynth%C3%A8se_fr.svg/langfr-330px-Photosynth%C3%A8se_fr.svg.png?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Photosynthèse »"
+      }
+    },
+    {
+      "id": "cul-009",
+      "category": "culture",
+      "kind": "science",
+      "title": "L'invention du zéro",
+      "creator": "Brahmagupta",
+      "year": 628,
+      "genres": [
+        "science",
+        "mathématiques"
+      ],
+      "description": "Le mathématicien indien Brahmagupta donne des règles de calcul avec le zéro comme nombre à part entière.",
+      "context": "Le zéro est arrivé en Europe par les savants du monde arabe, comme nos chiffres « arabes ».",
+      "wiki": "fr|Brahmagupta",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hindu_astronomer%2C_19th-century_illustration.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (fr) — « Brahmagupta »"
+      }
+    },
+    {
+      "id": "cul-010",
+      "category": "culture",
+      "kind": "histoire",
+      "title": "Le Grand Zimbabwe",
+      "creator": null,
+      "year": null,
+      "genres": [
+        "histoire",
+        "Afrique australe",
+        "architecture"
+      ],
+      "description": "Une ville de pierre sèche construite entre le XIe et le XVe siècle, centre d'un commerce qui allait jusqu'à l'océan Indien.",
+      "context": "Inscrit au patrimoine mondial de l'UNESCO ; le pays a pris son nom.",
+      "wiki": "fr|Grand Zimbabwe",
+      "image": {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Great-Zimbabwe.jpg/640px-Great-Zimbabwe.jpg?utm_source=fr.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "credit": "Image : Wikipédia (fr) — « Grand Zimbabwe »"
+      }
+    }
+  ]
+}

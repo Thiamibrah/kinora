@@ -1,0 +1,410 @@
+// Schéma de la base KINORA : source unique de vérité.
+// Après chaque modification : `npm run db:migrate -- --name <changement>`,
+// puis appliquer aussi la migration à la base de test (voir README).
+//
+// Conventions : tables en snake_case (@@map), champs JS en camelCase (@map),
+// createdAt / updatedAt partout.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================================
+// Sprint 1 : comptes
+// ============================================================================
+
+model User {
+  id               Int      @id @default(autoincrement())
+  // Toujours enregistré en minuscules (le service s'en charge) : unique.
+  email            String   @unique @db.VarChar(254)
+  passwordHash     String   @map("password_hash")
+  displayName      String   @map("display_name") @db.VarChar(50)
+  // Fuseau IANA : les rappels et les « jours » se calculent dans ce fuseau.
+  timezone         String   @default("Africa/Conakry") @db.VarChar(64)
+  // Incrémenté à chaque « déconnexion de tous les appareils » ou changement
+  // de mot de passe : tout jeton portant l'ancienne valeur est refusé.
+  tokenVersion     Int      @default(0) @map("token_version")
+  // Mesures d'usage anonymes : refusées tant que l'utilisateur n'a pas accepté.
+  consentAnalytics Boolean  @default(false) @map("consent_analytics")
+  // Identifiant pseudonyme utilisé dans les analytiques, sans lien direct avec id.
+  analyticsId      String   @unique @default(uuid()) @map("analytics_id") @db.Uuid
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  passwordResets     PasswordReset[]
+  activityCategories ActivityCategory[]
+  activities         Activity[]
+  activityLogs       ActivityLog[]
+  preferences        UserPreference?
+  reminderEvents     ReminderEvent[]
+  projects           Project[]
+  tasks              Task[]
+  discoveryAssignments DiscoveryAssignment[]
+  discoveryInteractions DiscoveryInteraction[]
+  savedDiscoveries   SavedDiscovery[]
+
+  @@map("users")
+}
+
+// Code à 6 chiffres envoyé par e-mail pour « mot de passe oublié ».
+// On ne stocke que son empreinte (hash) : une fuite de la base ne donne pas le code.
+model PasswordReset {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at")
+  attempts  Int       @default(0) // essais ratés ; bloqué au-delà de 5
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("password_resets")
+}
+
+// ============================================================================
+// Sprint 2 : activités
+// ============================================================================
+
+enum FrequencyUnit {
+  day
+  week
+  month
+
+  @@map("frequency_unit")
+}
+
+enum Priority {
+  low
+  normal
+  high
+
+  @@map("priority")
+}
+
+enum ActivityStatus {
+  active
+  paused
+  archived
+
+  @@map("activity_status")
+}
+
+enum LogStatus {
+  done
+  skipped
+
+  @@map("log_status")
+}
+
+// Catégories : celles du système (userId nul, créées par la migration) +
+// celles que chaque utilisateur ajoute.
+model ActivityCategory {
+  id        Int      @id @default(autoincrement())
+  userId    Int?     @map("user_id")
+  name      String   @db.VarChar(40)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user       User?      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activities Activity[]
+
+  @@unique([userId, name])
+  @@map("activity_categories")
+}
+
+model Activity {
+  id                Int            @id @default(autoincrement())
+  userId            Int            @map("user_id")
+  categoryId        Int?           @map("category_id")
+  name              String         @db.VarChar(80)
+  description       String?        @db.VarChar(500)
+  // Clé du registre des types (activityTypes.registry.js) : generic, quran…
+  type              String         @default("generic") @db.VarChar(30)
+  // Rythme souhaité : frequencyCount fois par frequencyUnit (ex. 3 / week).
+  frequencyCount    Int            @default(1) @map("frequency_count")
+  frequencyUnit     FrequencyUnit  @default(week) @map("frequency_unit")
+  // Délai d'inactivité avant « à reprendre » (et avant rappel au sprint 3).
+  // Nul : déduit du rythme.
+  reminderAfterDays Int?           @map("reminder_after_days")
+  priority          Priority       @default(normal)
+  status            ActivityStatus @default(active)
+  // Décision 6 : exclue des statistiques anonymes.
+  isSensitive       Boolean        @default(false) @map("is_sensitive")
+  // Copie de la date de la dernière séance « faite » : évite de parcourir tout
+  // l'historique pour savoir depuis quand l'activité n'a pas été pratiquée.
+  lastDoneAt        DateTime?      @map("last_done_at")
+  // Sprint 3 : rappel d'inactivité de cette activité.
+  reminderEnabled   Boolean        @default(true) @map("reminder_enabled")
+  // "HH:MM" dans le fuseau de l'utilisateur ; nul = heure par défaut des préférences.
+  reminderTime      String?        @map("reminder_time") @db.VarChar(5)
+  reminderMessage   String?        @map("reminder_message") @db.VarChar(140)
+  // « Reporter » : aucun rappel avant cette date.
+  snoozedUntil      DateTime?      @map("snoozed_until")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  updatedAt         DateTime       @updatedAt @map("updated_at")
+
+  user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category       ActivityCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  logs           ActivityLog[]
+  reminderEvents ReminderEvent[]
+
+  @@index([userId, status])
+  @@map("activities")
+}
+
+// Une séance (faite ou volontairement passée). Les données propres au type
+// (pages, durée, livre…) sont dans `data`, validées par le registre.
+model ActivityLog {
+  id         Int       @id @default(autoincrement())
+  activityId Int       @map("activity_id")
+  // Copie de activity.userId : accès direct aux séances d'un utilisateur
+  // (Accueil, pellicule) sans jointure.
+  userId     Int       @map("user_id")
+  status     LogStatus @default(done)
+  doneAt     DateTime  @map("done_at")
+  data       Json      @default("{}")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  activity Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([activityId, doneAt(sort: Desc)])
+  @@index([userId, doneAt])
+  @@map("activity_logs")
+}
+
+// ============================================================================
+// Sprint 3 : rappels
+// ============================================================================
+
+// Préférences déclarées par l'utilisateur (une ligne par compte, créée à la
+// première lecture avec les valeurs par défaut).
+model UserPreference {
+  userId              Int      @id @map("user_id")
+  remindersEnabled    Boolean  @default(true) @map("reminders_enabled")
+  defaultReminderTime String   @default("08:00") @map("default_reminder_time") @db.VarChar(5)
+  // Heures silencieuses : aucun rappel entre quietStart et quietEnd (peut passer minuit).
+  quietStart          String   @default("22:00") @map("quiet_start") @db.VarChar(5)
+  quietEnd            String   @default("07:00") @map("quiet_end") @db.VarChar(5)
+  maxRemindersPerDay  Int      @default(3) @map("max_reminders_per_day")
+  // Sprint 5 : catégories Discover actives (toutes par défaut) et part
+  // d'exploration (30 % au départ, réglable de 0 à 60 %).
+  discoverCategories  DiscoveryCategory[] @default([music, reading, tech, culture, inspiration, cinema, world]) @map("discover_categories")
+  exploreRatio        Float    @default(0.3) @map("explore_ratio")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_preferences")
+}
+
+enum ReminderEventKind {
+  opened // notification touchée
+  snoozed // reportée depuis la notification ou l'app
+  dismissed // écartée
+
+  @@map("reminder_event_kind")
+}
+
+// Historique des réactions aux rappels (ce que le téléphone nous signale).
+model ReminderEvent {
+  id         Int               @id @default(autoincrement())
+  userId     Int               @map("user_id")
+  activityId Int?              @map("activity_id")
+  kind       ReminderEventKind
+  occurredAt DateTime          @default(now()) @map("occurred_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  activity Activity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@index([userId, occurredAt])
+  @@map("reminder_events")
+}
+
+// ============================================================================
+// Sprint 4 : tâches et projets
+// Une TÂCHE se fait une fois (« Renouveler le passeport ») ; une ACTIVITÉ se
+// pratique à un rythme. Deux modèles séparés, jamais mélangés.
+// ============================================================================
+
+enum TaskStatus {
+  todo
+  in_progress
+  done
+
+  @@map("task_status")
+}
+
+model Project {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  name      String   @db.VarChar(80)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user  User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tasks Task[]
+
+  @@unique([userId, name])
+  @@map("projects")
+}
+
+model Task {
+  id          Int        @id @default(autoincrement())
+  userId      Int        @map("user_id")
+  // Supprimer un projet garde ses tâches (elles passent « sans projet »).
+  projectId   Int?       @map("project_id")
+  // Sous-tâche : un seul niveau (vérifié par le service). Supprimer la tâche
+  // parente supprime ses sous-tâches.
+  parentId    Int?       @map("parent_id")
+  title       String     @db.VarChar(140)
+  notes       String?    @db.VarChar(1000)
+  category    String?    @db.VarChar(40)
+  priority    Priority   @default(normal)
+  status      TaskStatus @default(todo)
+  // Échéance = un JOUR (pas une heure) : « en retard » se compare au jour
+  // local de l'utilisateur, sans problème de fuseau.
+  dueOn       DateTime?  @map("due_on") @db.Date
+  completedAt DateTime?  @map("completed_at")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project  Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  parent   Task?    @relation("Subtasks", fields: [parentId], references: [id], onDelete: Cascade)
+  subtasks Task[]   @relation("Subtasks")
+
+  @@index([userId, status])
+  @@index([userId, dueOn])
+  @@index([parentId])
+  @@map("tasks")
+}
+
+// ============================================================================
+// Sprint 5 : découvertes
+// ============================================================================
+
+// 7 catégories fixes du produit : une énumération suffit (pas de table, voir
+// le cahier des charges).
+enum DiscoveryCategory {
+  music
+  reading
+  tech
+  culture
+  inspiration
+  cinema
+  world
+
+  @@map("discovery_category")
+}
+
+// Catalogue partagé, sans aucune donnée personnelle. Rempli par
+// `npm run db:discover` à partir des lots validés (prisma/seed/discover/*.json).
+model Discovery {
+  id          Int               @id @default(autoincrement())
+  // Identifiant stable venu du lot (« mus-001 ») : relancer l'import met à
+  // jour la fiche au lieu de la dupliquer.
+  slug        String            @unique @db.VarChar(40)
+  category    DiscoveryCategory
+  kind        String            @db.VarChar(30) // album, morceau, artiste, livre, film…
+  title       String            @db.VarChar(160)
+  creator     String?           @db.VarChar(120)
+  year        Int?
+  genres      String[]
+  description String            @db.VarChar(600)
+  context     String?           @db.VarChar(600)
+  // Visuel (pochette, affiche, photo) et sa provenance, affichée sous l'image.
+  imageUrl    String?           @map("image_url") @db.VarChar(500)
+  imageCredit String?           @map("image_credit") @db.VarChar(200)
+  active      Boolean           @default(true) // retirer une fiche sans casser l'historique
+  createdAt   DateTime          @default(now()) @map("created_at")
+  updatedAt   DateTime          @updatedAt @map("updated_at")
+
+  assignments DiscoveryAssignment[]
+  saved       SavedDiscovery[]
+
+  @@index([category, active])
+  @@map("discoveries")
+}
+
+enum DiscoverySlot {
+  exploit // proche des goûts
+  explore // exploration
+
+  @@map("discovery_slot")
+}
+
+// « Telle fiche proposée à tel utilisateur tel jour, par telle règle. »
+// Unique (userId, discoveryId) : la base elle-même interdit de reproposer
+// une fiche (anti-répétition).
+model DiscoveryAssignment {
+  id           Int           @id @default(autoincrement())
+  userId       Int           @map("user_id")
+  discoveryId  Int           @map("discovery_id")
+  day          DateTime      @db.Date
+  slot         DiscoverySlot
+  score        Float
+  rulesVersion String        @map("rules_version") @db.VarChar(20)
+  createdAt    DateTime      @default(now()) @map("created_at")
+
+  user         User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  discovery    Discovery              @relation(fields: [discoveryId], references: [id], onDelete: Cascade)
+  interactions DiscoveryInteraction[]
+
+  @@unique([userId, discoveryId])
+  @@index([userId, day])
+  @@map("discovery_assignments")
+}
+
+enum DiscoveryInteractionType {
+  liked
+  saved // favori
+  later // à écouter / lire / voir plus tard
+  skipped
+  not_interested
+  opened_link
+
+  @@map("discovery_interaction_type")
+}
+
+// Journal des gestes : c'est de là que le moteur apprend les goûts.
+model DiscoveryInteraction {
+  id           Int                      @id @default(autoincrement())
+  assignmentId Int                      @map("assignment_id")
+  userId       Int                      @map("user_id")
+  type         DiscoveryInteractionType
+  createdAt    DateTime                 @default(now()) @map("created_at")
+
+  assignment DiscoveryAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  user       User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("discovery_interactions")
+}
+
+enum SavedList {
+  favorite
+  later
+
+  @@map("saved_list")
+}
+
+// L'état ACTUEL des deux listes (le journal ci-dessus garde l'historique).
+model SavedDiscovery {
+  id          Int       @id @default(autoincrement())
+  userId      Int       @map("user_id")
+  discoveryId Int       @map("discovery_id")
+  list        SavedList
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  discovery Discovery @relation(fields: [discoveryId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, discoveryId, list])
+  @@map("saved_discoveries")
+}

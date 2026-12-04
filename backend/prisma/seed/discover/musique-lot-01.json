@@ -1,0 +1,292 @@
+{
+  "lot": "musique-01",
+  "redige": "2026-12-02, fiches proposées par le fondateur, relues par Claude",
+  "regle": "Artistes américains uniquement pour ce premier lot (choix du fondateur).",
+  "verification": "Titre, artiste et année vérifiés de mémoire, sans source en ligne. Les marques de citation recopiées d'un autre outil (« Grammy+1 », « Apple Music », « MusicBrainz+1 », « Wikipédia ») ont été retirées.",
+  "liens": "Pas stockés : l'API les construit (recherche « titre artiste » sur Spotify, Deezer, YouTube Music).",
+  "fiches": [
+    {
+      "id": "mus-001",
+      "category": "music",
+      "kind": "album",
+      "title": "good kid, m.A.A.d city",
+      "creator": "Kendrick Lamar",
+      "year": 2012,
+      "genres": [
+        "West Coast hip-hop",
+        "rap conscient"
+      ],
+      "description": "Un album narratif qui raconte une journée dans la vie d'un jeune homme à Compton, entre famille, amitié, tentations et violence.",
+      "context": "Souvent cité pour avoir ramené la narration personnelle au centre du rap grand public.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/499c19c8-0dab-4824-884b-6191d145e95b/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-002",
+      "category": "music",
+      "kind": "album",
+      "title": "DS2",
+      "creator": "Future",
+      "year": 2015,
+      "genres": [
+        "trap",
+        "hip-hop"
+      ],
+      "description": "Un album sombre, mélodique et atmosphérique, porté par les productions trap et le style vocal caractéristique de Future.",
+      "context": "Un disque essentiel dans l'évolution de la trap américaine moderne.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/9ac43ae5-c0de-42f6-8365-b68de4966833/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-003",
+      "category": "music",
+      "kind": "album",
+      "title": "2014 Forest Hills Drive",
+      "creator": "J. Cole",
+      "year": 2014,
+      "genres": [
+        "hip-hop",
+        "rap conscient"
+      ],
+      "description": "J. Cole explore son enfance, ses ambitions, ses relations et les contradictions de la réussite.",
+      "context": "Le titre est l'adresse de la maison où il a grandi, à Fayetteville (Caroline du Nord). L'un des projets les plus importants de sa carrière.",
+      "wiki": "en|2014 Forest Hills Drive",
+      "image": {
+        "url": "https://upload.wikimedia.org/wikipedia/en/2/2a/2014ForestHillsDrive.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "credit": "Image : Wikipédia (en) — « 2014 Forest Hills Drive »"
+      }
+    },
+    {
+      "id": "mus-004",
+      "category": "music",
+      "kind": "album",
+      "title": "DS4Ever",
+      "creator": "Gunna",
+      "year": 2022,
+      "genres": [
+        "trap",
+        "hip-hop"
+      ],
+      "description": "Un projet aux mélodies fluides, aux basses profondes et aux flows nonchalants qui caractérisent le style de Gunna.",
+      "context": "La suite de sa série de mixtapes Drip Season.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/df0c74cb-5759-41bc-be69-a5dab216ab5e/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-005",
+      "category": "music",
+      "kind": "album",
+      "title": "Illmatic",
+      "creator": "Nas",
+      "year": 1994,
+      "genres": [
+        "East Coast hip-hop",
+        "boom bap",
+        "jazz rap"
+      ],
+      "description": "Nas décrit la vie dans les quartiers de Queensbridge, à New York, avec une écriture précise et cinématographique.",
+      "context": "Un classique du rap new-yorkais, souvent cité pour la qualité de son écriture et de ses productions.",
+      "wiki": "en|Illmatic",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/28298e2c-4d70-3eed-a0f5-a3280c662b3d/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-006",
+      "category": "music",
+      "kind": "album",
+      "title": "My Beautiful Dark Twisted Fantasy",
+      "creator": "Kanye West",
+      "year": 2010,
+      "genres": [
+        "hip-hop",
+        "rap expérimental",
+        "art rap"
+      ],
+      "description": "Une œuvre ambitieuse qui mélange rap, arrangements orchestraux, samples et expérimentations sonores.",
+      "context": "Un album marquant pour son ampleur musicale et son approche très cinématographique du hip-hop.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/3c2d6ffe-61b9-46e5-b935-3b8df01f900d/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-007",
+      "category": "music",
+      "kind": "album",
+      "title": "Aquemini",
+      "creator": "OutKast",
+      "year": 1998,
+      "genres": [
+        "Southern hip-hop",
+        "funk",
+        "soul"
+      ],
+      "description": "André 3000 et Big Boi mélangent rap du Sud, funk, instruments joués en direct et réflexions personnelles.",
+      "context": "Un album important dans la reconnaissance nationale du hip-hop sudiste.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/eb655897-6cc5-3fc1-b9ed-5008eb80c682/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-008",
+      "category": "music",
+      "kind": "album",
+      "title": "Blonde",
+      "creator": "Frank Ocean",
+      "year": 2016,
+      "genres": [
+        "R&B alternatif",
+        "soul",
+        "pop expérimentale"
+      ],
+      "description": "Un album introspectif qui aborde l'amour, la mémoire, l'identité et le passage à l'âge adulte.",
+      "context": "Une œuvre qui a contribué à redéfinir les frontières du R&B contemporain.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/0da340a0-6ad7-4fc2-a272-6f94393a7831/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-009",
+      "category": "music",
+      "kind": "album",
+      "title": "Ctrl",
+      "creator": "SZA",
+      "year": 2017,
+      "genres": [
+        "R&B alternatif",
+        "neo-soul"
+      ],
+      "description": "SZA parle de relations, de doutes, d'insécurité et de confiance en soi avec une grande sincérité.",
+      "context": "Son premier album studio, qui a marqué le R&B de sa génération.",
+      "wiki": "en|Ctrl (SZA album)",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/8f892c1b-0709-4cf4-9711-493892a9eb9b/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-010",
+      "category": "music",
+      "kind": "album",
+      "title": "The Miseducation of Lauryn Hill",
+      "creator": "Lauryn Hill",
+      "year": 1998,
+      "genres": [
+        "neo-soul",
+        "R&B",
+        "hip-hop"
+      ],
+      "description": "Un mélange de chant, de rap et de soul qui explore l'amour, la maternité, la spiritualité et les expériences personnelles.",
+      "context": "Un album historique, Grammy de l'album de l'année en 1999.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/8691d12c-abd8-385c-b1eb-d841190124f7/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-011",
+      "category": "music",
+      "kind": "album",
+      "title": "Songs in the Key of Life",
+      "creator": "Stevie Wonder",
+      "year": 1976,
+      "genres": [
+        "soul",
+        "funk",
+        "R&B"
+      ],
+      "description": "Une œuvre généreuse qui traverse l'amour, la société, la famille et l'espoir à travers des arrangements musicaux riches.",
+      "context": "L'un des grands sommets artistiques de la soul américaine.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/ea88b09b-fd34-33cf-a3e5-25a3a2fb4c6f/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-012",
+      "category": "music",
+      "kind": "album",
+      "title": "Thriller",
+      "creator": "Michael Jackson",
+      "year": 1982,
+      "genres": [
+        "pop",
+        "R&B",
+        "funk"
+      ],
+      "description": "Un album mêlant mélodies pop, rythmes funk et performances vocales devenues emblématiques.",
+      "context": "L'un des albums les plus vendus de l'histoire ; ses clips ont marqué la place des artistes noirs à la télévision musicale.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/3a7817b5-22cb-32c3-a31b-2c8309fbf92e/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-013",
+      "category": "music",
+      "kind": "album",
+      "title": "IGOR",
+      "creator": "Tyler, The Creator",
+      "year": 2019,
+      "genres": [
+        "hip-hop",
+        "neo-soul",
+        "funk",
+        "R&B"
+      ],
+      "description": "Une histoire musicale sur l'amour non réciproque, la jalousie et les émotions contradictoires.",
+      "context": "Tyler l'a écrit, produit et arrangé lui-même ; l'album s'affirme comme une œuvre de producteur autant que de rappeur.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/0f1b9e07-b38b-4bba-9794-55e0924d7177/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-014",
+      "category": "music",
+      "kind": "album",
+      "title": "The Low End Theory",
+      "creator": "A Tribe Called Quest",
+      "year": 1991,
+      "genres": [
+        "jazz rap",
+        "hip-hop alternatif"
+      ],
+      "description": "Un album qui fusionne les rythmes du hip-hop avec des lignes de basse jazz et une atmosphère décontractée.",
+      "context": "Une référence majeure du jazz rap et du hip-hop alternatif.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/c3733436-fcba-3c08-b082-d548df5c5139/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    },
+    {
+      "id": "mus-015",
+      "category": "music",
+      "kind": "album",
+      "title": "Hollywood's Bleeding",
+      "creator": "Post Malone",
+      "year": 2019,
+      "genres": [
+        "hip-hop",
+        "pop-rap",
+        "pop-rock"
+      ],
+      "description": "Un album qui mélange rap mélodique, pop et rock, avec la solitude, la célébrité et les relations pour thèmes.",
+      "context": "Un exemple de la fusion des genres dans la musique populaire américaine actuelle.",
+      "image": {
+        "url": "https://coverartarchive.org/release-group/8c9e2ca7-fad0-427c-a963-6bd535992a38/front-500",
+        "credit": "Pochette : Cover Art Archive / MusicBrainz"
+      }
+    }
+  ]
+}

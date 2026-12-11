@@ -34,6 +34,17 @@
         }
       ],
       "expo-secure-store"
-    ]
+    ],
+    "owner": "thiam-dev",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "ba4de985-9110-494a-8288-bbae269c2d57"
+      }
+    }
   }
 }

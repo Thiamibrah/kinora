@@ -22,11 +22,16 @@ export class ApiError extends Error {
  *   const health = await api('/health');
  *   await api('/activities', { method: 'POST', body: { name: 'Lecture' } });
  */
+// Délai maximum d'une requête. Le serveur gratuit de Render s'endort après
+// 15 minutes sans visite et met 30 à 60 secondes à se réveiller : la première
+// requête doit pouvoir attendre jusque-là (avec 8 s, l'app abandonnait avant
+// le réveil et affichait « Serveur injoignable »).
+const TIMEOUT_MS = 75000;
+
 export async function api(path, { method = 'GET', body, token } = {}) {
   let res;
-  // Sans délai maximum, une adresse de PC périmée bloquerait le loader très longtemps.
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
     res = await fetch(`${BASE_URL}${path}`, {
       method,
@@ -38,7 +43,7 @@ export async function api(path, { method = 'GET', body, token } = {}) {
       body: body ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'NETWORK_ERROR', 'Serveur injoignable. Vérifie ta connexion.');
+    throw new ApiError(0, 'NETWORK_ERROR', 'Serveur injoignable. Vérifie ta connexion Internet, puis réessaie.');
   } finally {
     clearTimeout(timer);
   }

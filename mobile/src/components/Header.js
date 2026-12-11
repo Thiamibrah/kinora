@@ -8,15 +8,19 @@ import Icon from './Icon';
 import { useAuth } from '../features/auth/AuthProvider';
 import { colors, fonts, space, type } from '../theme/tokens';
 
-export default function Header({ title, subtitle, showActions = true }) {
+export default function Header({ title, subtitle, kicker, showActions = true }) {
   const { user } = useAuth();
   const initial = (user?.displayName ?? '?').trim().charAt(0).toUpperCase();
   return (
     <View style={styles.row}>
       <View style={{ flex: 1 }}>
-        {/* Pas de limite de lignes : le titre s'affiche toujours en entier.
-            Plus il est long, plus la police est petite (« Bon après-midi Ibrahima »). */}
-        <Text style={[styles.title, sizeFor(title)]}>{title}</Text>
+        {/* kicker : petite ligne au-dessus du titre (« Bon après-midi »). */}
+        {kicker ? <Text style={styles.kicker}>{kicker}</Text> : null}
+        {/* Titre toujours entier : plus il est long, plus la police est petite,
+            et en dernier recours Android réduit encore pour qu'il tienne. */}
+        <Text style={[styles.title, sizeFor(title)]} adjustsFontSizeToFit minimumFontScale={0.6} numberOfLines={3}>
+          {title}
+        </Text>
         {subtitle ? <Text style={styles.subtitle}>{subtitle}</Text> : null}
       </View>
       {showActions ? (
@@ -47,6 +51,7 @@ const styles = StyleSheet.create({
   // dépasse de sa boîte et se fait couper ; ces quelques pixels la protègent.
   title: { ...type.hero, color: colors.text, paddingRight: 8 },
   subtitle: { ...type.body, color: colors.muted, marginTop: 2 },
+  kicker: { fontFamily: fonts.display, fontSize: 24, lineHeight: 28, color: colors.accent, paddingRight: 8 },
   actions: { flexDirection: 'row', gap: space.sm, paddingTop: space.xs },
   round: {
     width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center',

@@ -68,6 +68,7 @@ export default function Home() {
   // L'heure est relue à chaque rechargement de l'écran (useFetch recharge quand
   // on revient sur l'Accueil) : « Bonjour » devient « Bonsoir » sans redémarrer.
   const now = new Date();
+  const hello = greeting(now, user.displayName);
 
   async function toggleTask(t) {
     try {
@@ -80,7 +81,7 @@ export default function Home() {
 
   return (
     <Screen>
-      <Header title={greeting(now, user.displayName)} subtitle={todayLabel()} />
+      <Header kicker={hello.hello} title={hello.name} subtitle={todayLabel()} />
       {data ? <Text style={styles.dayLine}>{dayLine(data.summary, upcoming.data?.tasks, now)}</Text> : null}
 
       {loading && !data ? (

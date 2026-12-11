@@ -25,6 +25,8 @@ puisse toujours retrouver *pourquoi* le projet est comme il est.
 
 | 13 | 2026-12-11 | Mise en ligne : base **Neon** (gratuite, sans expiration), serveur **Render** gratuit (`render.yaml`, région Francfort), application Android construite par **EAS Build** (APK, profil `preview`). Notifications serveur (Firebase) dans un second temps. | Gratuit de bout en bout ; la base gratuite de Render expire après 30 jours ; la compilation se fait dans le cloud, pas sur le PC infecté. Limite : le serveur Render gratuit s'endort après 15 min (réveil 30 à 60 s). |
 
+| 14 | 2026-12-11 | Le nom **KINORA est maintenu** (proposition « Lock In » écartée). | « Lock In » évoque la discipline sous pression, à l'opposé de « encourager sans culpabiliser » ; nom très répandu parmi les apps de concentration ; toute l'identité (icône, identifiants, serveur) est déjà KINORA. Piste : « Lock In » comme nom d'un futur mode concentration. |
+
 ## Idées pour plus tard (demandées par le fondateur)
 
 - Voix : choisir une autre voix ou vitesse ; message vocal pour l'Accueil (« Bonjour, deux activités t'attendent »).

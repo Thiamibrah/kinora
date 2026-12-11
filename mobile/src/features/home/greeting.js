@@ -1,15 +1,20 @@
 // Salutation de l'Accueil, selon l'heure du téléphone et ta journée.
-//   greeting(new Date(), 'Ibrahima')              → « Bonjour Ibrahima »
+//   greeting(new Date(), 'Ibrahima')              → { hello: 'Bonjour', name: 'Ibrahima' }
 //   dayLine({ attentionCount: 2, … }, new Date()) → « Deux activités t'attendent. »
 // Ton : chaleureux, jamais culpabilisant.
 
-/** « Bonjour », « Bon après-midi », « Bonsoir » ou un mot pour la nuit. */
+/**
+ * La salutation, en deux morceaux affichés sur deux lignes : la formule
+ * (petite, au-dessus) et le prénom (grand). Sur une seule ligne,
+ * « Bon après-midi Ibrahima » ne tenait pas à côté de la cloche et de l'avatar.
+ * @returns {{ hello: string, name: string }}
+ */
 export function greeting(now, name) {
   const h = now.getHours();
-  if (h >= 5 && h < 12) return `Bonjour ${name}`;
-  if (h >= 12 && h < 18) return `Bon après-midi ${name}`;
-  if (h >= 18 && h < 23) return `Bonsoir ${name}`;
-  return `Encore debout, ${name} ?`;
+  if (h >= 5 && h < 12) return { hello: 'Bonjour', name };
+  if (h >= 12 && h < 18) return { hello: 'Bon après-midi', name };
+  if (h >= 18 && h < 23) return { hello: 'Bonsoir', name };
+  return { hello: 'Encore debout ?', name };
 }
 
 const NUMBER = ['Aucune', 'Une', 'Deux', 'Trois', 'Quatre', 'Cinq'];

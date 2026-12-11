@@ -14,6 +14,7 @@ import Icon from '../../src/components/Icon';
 import { ErrorState, Skeleton } from '../../src/components/States';
 import { useAuth } from '../../src/features/auth/AuthProvider';
 import { useFetch } from '../../src/services/useApi';
+import { applyUpdateIfAvailable, currentVersionInfo } from '../../src/services/updates';
 import { colors, fonts, gradients, radius, space, type } from '../../src/theme/tokens';
 
 function memberSince(iso) {
@@ -58,6 +59,15 @@ export default function Me() {
   const progress = useFetch('/progress?period=month');
   const home = useFetch('/home');
   const [confirming, setConfirming] = useState(false);
+  const version = currentVersionInfo();
+  const [updateState, setUpdateState] = useState(null);
+
+  async function checkUpdate() {
+    setUpdateState('Recherche…');
+    const r = await applyUpdateIfAvailable(); // relance l'app si une mise à jour existe
+    if (r.status === 'up-to-date') setUpdateState('Tu as la dernière version');
+    if (r.status === 'error') setUpdateState(`Échec : ${r.message}`);
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
 
@@ -163,6 +173,15 @@ export default function Me() {
       <Text style={styles.footer} onPress={() => router.push('/design-system')}>
         KINORA 0.1 · Your life, in motion.
       </Text>
+      {/* Quelle version tourne, et vérification manuelle des mises à jour. */}
+      <Text style={styles.footer}>
+        {version.enabled
+          ? `Version ${version.source}${version.id ? ` · ${version.id}` : ''}${version.date ? ` · ${version.date.toLocaleDateString('fr-FR')}` : ''}`
+          : 'Mises à jour à distance inactives (Expo Go)'}
+      </Text>
+      {version.enabled ? (
+        <Button title={updateState ?? 'Chercher une mise à jour'} variant="ghost" onPress={checkUpdate} />
+      ) : null}
     </Screen>
   );
 }

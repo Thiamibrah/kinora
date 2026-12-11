@@ -15,6 +15,7 @@ import { IBMPlexMono_400Regular } from '@expo-google-fonts/ibm-plex-mono';
 import AppLoader from '../src/components/AppLoader';
 import { AuthProvider, useAuth } from '../src/features/auth/AuthProvider';
 import ReminderSync from '../src/features/reminders/ReminderSync';
+import { applyUpdateIfAvailable } from '../src/services/updates';
 import { colors } from '../src/theme/tokens';
 
 SplashScreen.preventAutoHideAsync();
@@ -32,6 +33,11 @@ function Navigation() {
   const fontsDone = fontsLoaded || fontError;
   const [minTimeDone, setMinTimeDone] = useState(false);
   const [loaderGone, setLoaderGone] = useState(false);
+
+  // Au démarrage : appliquer tout de suite une mise à jour à distance s'il y en a une.
+  useEffect(() => {
+    applyUpdateIfAvailable();
+  }, []);
 
   // Dès que les polices sont là, on remplace l'écran natif par notre loader.
   useEffect(() => {

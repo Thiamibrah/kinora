@@ -33,13 +33,11 @@ KINORA sans PC allumé ; la troisième rend les rappels indépendants de l'app.
 6. Si l'adresse n'est pas `kinora-api.onrender.com` (nom déjà pris), remplace-la
    dans `mobile/eas.json`.
 
-**Remplir le catalogue Découvrir** (une fois) depuis le PC :
+**Catalogue Découvrir :** rempli automatiquement à chaque démarrage
+(`start:prod` lance `seed-discover.js`, qui met à jour les fiches sans les
+dupliquer). Ajouter un lot = l'écrire dans `prisma/seed/discover/` puis `git push`.
 
-```powershell
-cd C:\Users\Thiam\Documents\kinora\backend
-$env:DATABASE_URL="<chaîne Neon>"; $env:DB_SSL="true"; npm run db:discover
-Remove-Item Env:DATABASE_URL
-```
+**Adresse en ligne :** https://kinora-api-hj44.onrender.com (service `kinora-api`).
 
 **À savoir sur le gratuit de Render :** le serveur s'endort après 15 minutes
 sans requête ; la première ouverture de l'app après une pause prend alors

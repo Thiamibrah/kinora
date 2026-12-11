@@ -1,0 +1,32 @@
+# Déploiement du serveur KINORA sur Render (« Blueprint »).
+# Render lit ce fichier dans le dépôt GitHub et crée le service tout seul.
+# La base de données est chez Neon (gratuite, sans date d'expiration) :
+# on colle son adresse dans DATABASE_URL au moment de la création.
+# Mode d'emploi complet : docs/deploiement.md
+services:
+  - type: web
+    name: kinora-api
+    runtime: node
+    plan: free
+    region: frankfurt # le plus proche de Conakry parmi les régions Render
+    rootDir: backend
+    buildCommand: npm ci
+    # Applique les migrations en attente, puis démarre le serveur.
+    startCommand: npm run start:prod
+    healthCheckPath: /api/v1/health
+    autoDeploy: true # chaque push sur main redéploie
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: JWT_SECRET
+        generateValue: true # Render tire un secret aléatoire
+      - key: DATABASE_URL
+        sync: false # à coller depuis Neon, jamais dans le dépôt
+      - key: DB_SSL
+        value: "true"
+      - key: MAIL_PROVIDER
+        value: console # pas encore de fournisseur d'e-mail : codes visibles dans les journaux Render
+      - key: CORS_ORIGIN
+        value: "*"

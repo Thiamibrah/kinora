@@ -23,6 +23,8 @@ puisse toujours retrouver *pourquoi* le projet est comme il est.
 
 | 12 | 2026-12-04 | **La voix de KINORA** (`expo-speech`, synthèse du téléphone, hors ligne, fr-FR) parle : à l'enregistrement d'un rappel (confirmation), quand un rappel arrive app ouverte, quand on ouvre l'app depuis un rappel, après un report. Activée par défaut, coupable dans Rappels (réglage gardé sur le téléphone). Activité protégée : phrase neutre, jamais son nom. | Demande du fondateur. App fermée, aucun code ne tourne dans Expo Go : la voix ne peut pas lire un rappel tant que l'app n'est pas ouverte. |
 
+| 13 | 2026-12-11 | Mise en ligne : base **Neon** (gratuite, sans expiration), serveur **Render** gratuit (`render.yaml`, région Francfort), application Android construite par **EAS Build** (APK, profil `preview`). Notifications serveur (Firebase) dans un second temps. | Gratuit de bout en bout ; la base gratuite de Render expire après 30 jours ; la compilation se fait dans le cloud, pas sur le PC infecté. Limite : le serveur Render gratuit s'endort après 15 min (réveil 30 à 60 s). |
+
 ## Idées pour plus tard (demandées par le fondateur)
 
 - Voix : choisir une autre voix ou vitesse ; message vocal pour l'Accueil (« Bonjour, deux activités t'attendent »).
